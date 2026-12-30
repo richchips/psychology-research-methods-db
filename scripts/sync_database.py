@@ -77,7 +77,7 @@ def main() -> None:
   # 2. Pivot Method_Trends for charting in Google Sheets (Year in col A, rate per 10k for each method in cols B..J, plus raw counts below)
   years = trends["years"]
   series_list = trends["series"]
-  trend_headers = ["Year", "Total Psychology Papers"] + [f"{s['label']} (per 10k)" for s in series_list]
+  trend_headers = ["Year", "Total Psych Papers (with Abstract)"] + [f"{s['label']} (per 10k)" for s in series_list]
   trends_rows = [trend_headers]
   totals = trends["total_psychology_by_year"]
   for idx, y in enumerate(years):
@@ -86,9 +86,9 @@ def main() -> None:
       row.append(str(s["points"][idx]["per_10k"]))
     trends_rows.append(row)
 
-  # Add raw count table underneath starting at row 15
+  # Add raw count table underneath
   trends_rows.append([])
-  trends_rows.append(["Year (Raw Counts)", "Total Psychology Papers"] + [f"{s['label']} (count)" for s in series_list])
+  trends_rows.append(["Year (Raw Counts)", "Total Psych Papers (with Abstract)"] + [f"{s['label']} (count)" for s in series_list])
   for idx, y in enumerate(years):
     row = [str(y), str(totals[str(y)])]
     for s in series_list:

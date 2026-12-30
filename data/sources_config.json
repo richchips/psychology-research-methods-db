@@ -1,0 +1,65 @@
+{
+  "version": "1.1",
+  "updated_at": "2026-12-30",
+  "pubmed_journals": {
+    "methodology_and_psychometrics": [
+      {"ta": "Psychol Methods", "name": "Psychological Methods"},
+      {"ta": "Behav Res Methods", "name": "Behavior Research Methods"},
+      {"ta": "Multivariate Behav Res", "name": "Multivariate Behavioral Research"},
+      {"ta": "Psychometrika", "name": "Psychometrika"},
+      {"ta": "Adv Methods Pract Psychol Sci", "name": "Advances in Methods and Practices in Psychological Science"},
+      {"ta": "Br J Math Stat Psychol", "name": "British Journal of Mathematical and Statistical Psychology"},
+      {"ta": "Assessment", "name": "Assessment"},
+      {"ta": "Perspect Psychol Sci", "name": "Perspectives on Psychological Science"}
+    ],
+    "flagship_and_general": [
+      {"ta": "Psychol Sci", "name": "Psychological Science"},
+      {"ta": "Nat Hum Behav", "name": "Nature Human Behaviour"},
+      {"ta": "Psychol Bull", "name": "Psychological Bulletin"},
+      {"ta": "Annu Rev Psychol", "name": "Annual Review of Psychology"},
+      {"ta": "R Soc Open Sci", "name": "Royal Society Open Science (psychology-filtered)", "keyword_filter": "(psychology[tiab] OR psychological[tiab] OR cognitive[tiab] OR behavioural[tiab] OR behavioral[tiab])"}
+    ],
+    "cognitive_and_experimental": [
+      {"ta": "J Exp Psychol Gen", "name": "Journal of Experimental Psychology: General"},
+      {"ta": "Psychon Bull Rev", "name": "Psychonomic Bulletin & Review"},
+      {"ta": "Cognition", "name": "Cognition"},
+      {"ta": "Cogn Psychol", "name": "Cognitive Psychology"},
+      {"ta": "Trends Cogn Sci", "name": "Trends in Cognitive Sciences"}
+    ],
+    "social_clinical_developmental_applied": [
+      {"ta": "J Pers Soc Psychol", "name": "Journal of Personality and Social Psychology"},
+      {"ta": "Clin Psychol Sci", "name": "Clinical Psychological Science"},
+      {"ta": "J Psychopathol Clin Sci", "name": "Journal of Psychopathology and Clinical Science"},
+      {"ta": "J Consult Clin Psychol", "name": "Journal of Consulting and Clinical Psychology"},
+      {"ta": "Dev Psychol", "name": "Developmental Psychology"},
+      {"ta": "Child Dev", "name": "Child Development"},
+      {"ta": "J Appl Psychol", "name": "Journal of Applied Psychology"}
+    ]
+  },
+  "preprint_sources": [
+    {
+      "engine": "europepmc",
+      "query": "SRC:PPR AND (TITLE_ABS:psychology OR TITLE_ABS:psychometric OR TITLE_ABS:\"structural equation\" OR TITLE_ABS:\"experience sampling\")",
+      "description": "Europe PMC indexed psychology & psychometrics preprints (bioRxiv / medRxiv / OSF)"
+    },
+    {
+      "engine": "arxiv",
+      "categories": ["stat.ME", "stat.AP"],
+      "keywords": ["psychology", "psychometrics", "structural equation", "behavioral", "cognitive modeling"],
+      "description": "arXiv Methodology & Applications statistics preprints relevant to behavioral/psychological science"
+    }
+  ],
+  "openalex_journals_when_key_present": [
+    "Structural Equation Modeling: A Multidisciplinary Journal",
+    "Advances in Methods and Practices in Psychological Science",
+    "Organizational Research Methods",
+    "Journal of Mathematical Psychology",
+    "Qualitative Psychology",
+    "Social Psychological and Personality Science",
+    "European Journal of Personality",
+    "Nature Reviews Psychology",
+    "Collabra: Psychology",
+    "Meta-Psychology",
+    "PsyArXiv"
+  ]
+}

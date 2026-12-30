@@ -25,6 +25,7 @@ def main() -> None:
           {
               "id": s["id"],
               "label": s["label"],
+              "group": s.get("group", "core"),
               "counts": [p["count"] for p in s["points"]],
               "per10k": [p["per_10k"] for p in s["points"]],
           }

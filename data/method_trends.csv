@@ -1,100 +1,217 @@
-year,method_id,method_name,paper_count,total_psychology_papers,rate_per_10k_papers
-2006,bayesian,Bayesian Inference,8,8384,9.54
-2008,bayesian,Bayesian Inference,16,9742,16.42
-2010,bayesian,Bayesian Inference,21,10738,19.56
-2012,bayesian,Bayesian Inference,54,12929,41.77
-2014,bayesian,Bayesian Inference,63,15477,40.71
-2016,bayesian,Bayesian Inference,81,17286,46.86
-2018,bayesian,Bayesian Inference,129,19971,64.59
-2020,bayesian,Bayesian Inference,170,27171,62.57
-2022,bayesian,Bayesian Inference,240,35622,67.37
-2024,bayesian,Bayesian Inference,236,33098,71.3
-2026,bayesian,Bayesian Inference,430,49323,87.18
-2006,sem,Structural Equation Modeling (SEM),100,8384,119.27
-2008,sem,Structural Equation Modeling (SEM),151,9742,155.0
-2010,sem,Structural Equation Modeling (SEM),170,10738,158.32
-2012,sem,Structural Equation Modeling (SEM),235,12929,181.76
-2014,sem,Structural Equation Modeling (SEM),330,15477,213.22
-2016,sem,Structural Equation Modeling (SEM),427,17286,247.02
-2018,sem,Structural Equation Modeling (SEM),551,19971,275.9
-2020,sem,Structural Equation Modeling (SEM),756,27171,278.24
-2022,sem,Structural Equation Modeling (SEM),1347,35622,378.14
-2024,sem,Structural Equation Modeling (SEM),1239,33098,374.34
-2026,sem,Structural Equation Modeling (SEM),3288,49323,666.63
-2006,mixed_effects,Multilevel / Mixed-Effects Models,24,8384,28.63
-2008,mixed_effects,Multilevel / Mixed-Effects Models,40,9742,41.06
-2010,mixed_effects,Multilevel / Mixed-Effects Models,50,10738,46.56
-2012,mixed_effects,Multilevel / Mixed-Effects Models,87,12929,67.29
-2014,mixed_effects,Multilevel / Mixed-Effects Models,129,15477,83.35
-2016,mixed_effects,Multilevel / Mixed-Effects Models,171,17286,98.92
-2018,mixed_effects,Multilevel / Mixed-Effects Models,236,19971,118.17
-2020,mixed_effects,Multilevel / Mixed-Effects Models,348,27171,128.08
-2022,mixed_effects,Multilevel / Mixed-Effects Models,457,35622,128.29
-2024,mixed_effects,Multilevel / Mixed-Effects Models,498,33098,150.46
-2026,mixed_effects,Multilevel / Mixed-Effects Models,1103,49323,223.63
-2006,ml_nlp_llm,Machine Learning & NLP/LLMs,4,8384,4.77
-2008,ml_nlp_llm,Machine Learning & NLP/LLMs,2,9742,2.05
-2010,ml_nlp_llm,Machine Learning & NLP/LLMs,2,10738,1.86
-2012,ml_nlp_llm,Machine Learning & NLP/LLMs,7,12929,5.41
-2014,ml_nlp_llm,Machine Learning & NLP/LLMs,21,15477,13.57
-2016,ml_nlp_llm,Machine Learning & NLP/LLMs,41,17286,23.72
-2018,ml_nlp_llm,Machine Learning & NLP/LLMs,89,19971,44.56
-2020,ml_nlp_llm,Machine Learning & NLP/LLMs,221,27171,81.34
-2022,ml_nlp_llm,Machine Learning & NLP/LLMs,509,35622,142.89
-2024,ml_nlp_llm,Machine Learning & NLP/LLMs,611,33098,184.6
-2026,ml_nlp_llm,Machine Learning & NLP/LLMs,1261,49323,255.66
-2006,network_psych,Network Psychometrics,0,8384,0.0
-2008,network_psych,Network Psychometrics,0,9742,0.0
-2010,network_psych,Network Psychometrics,2,10738,1.86
-2012,network_psych,Network Psychometrics,5,12929,3.87
-2014,network_psych,Network Psychometrics,17,15477,10.98
-2016,network_psych,Network Psychometrics,22,17286,12.73
-2018,network_psych,Network Psychometrics,46,19971,23.03
-2020,network_psych,Network Psychometrics,93,27171,34.23
-2022,network_psych,Network Psychometrics,194,35622,54.46
-2024,network_psych,Network Psychometrics,277,33098,83.69
-2026,network_psych,Network Psychometrics,698,49323,141.52
-2006,causal_inf,Causal Inference (DAGs/PS/IV),1,8384,1.19
-2008,causal_inf,Causal Inference (DAGs/PS/IV),7,9742,7.19
-2010,causal_inf,Causal Inference (DAGs/PS/IV),13,10738,12.11
-2012,causal_inf,Causal Inference (DAGs/PS/IV),15,12929,11.6
-2014,causal_inf,Causal Inference (DAGs/PS/IV),20,15477,12.92
-2016,causal_inf,Causal Inference (DAGs/PS/IV),31,17286,17.93
-2018,causal_inf,Causal Inference (DAGs/PS/IV),42,19971,21.03
-2020,causal_inf,Causal Inference (DAGs/PS/IV),78,27171,28.71
-2022,causal_inf,Causal Inference (DAGs/PS/IV),87,35622,24.42
-2024,causal_inf,Causal Inference (DAGs/PS/IV),209,33098,63.15
-2026,causal_inf,Causal Inference (DAGs/PS/IV),553,49323,112.12
-2006,ema_esm,EMA / Experience Sampling,3,8384,3.58
-2008,ema_esm,EMA / Experience Sampling,14,9742,14.37
-2010,ema_esm,EMA / Experience Sampling,12,10738,11.18
-2012,ema_esm,EMA / Experience Sampling,23,12929,17.79
-2014,ema_esm,EMA / Experience Sampling,21,15477,13.57
-2016,ema_esm,EMA / Experience Sampling,51,17286,29.5
-2018,ema_esm,EMA / Experience Sampling,72,19971,36.05
-2020,ema_esm,EMA / Experience Sampling,132,27171,48.58
-2022,ema_esm,EMA / Experience Sampling,143,35622,40.14
-2024,ema_esm,EMA / Experience Sampling,185,33098,55.89
-2026,ema_esm,EMA / Experience Sampling,268,49323,54.34
-2006,prereg_open,Preregistration & Registered Reports,3,8384,3.58
-2008,prereg_open,Preregistration & Registered Reports,5,9742,5.13
-2010,prereg_open,Preregistration & Registered Reports,2,10738,1.86
-2012,prereg_open,Preregistration & Registered Reports,3,12929,2.32
-2014,prereg_open,Preregistration & Registered Reports,7,15477,4.52
-2016,prereg_open,Preregistration & Registered Reports,17,17286,9.83
-2018,prereg_open,Preregistration & Registered Reports,105,19971,52.58
-2020,prereg_open,Preregistration & Registered Reports,253,27171,93.11
-2022,prereg_open,Preregistration & Registered Reports,391,35622,109.76
-2024,prereg_open,Preregistration & Registered Reports,422,33098,127.5
-2026,prereg_open,Preregistration & Registered Reports,558,49323,113.13
-2006,meta_analysis,Meta-Analysis & Systematic Review,142,8384,169.37
-2008,meta_analysis,Meta-Analysis & Systematic Review,209,9742,214.54
-2010,meta_analysis,Meta-Analysis & Systematic Review,266,10738,247.72
-2012,meta_analysis,Meta-Analysis & Systematic Review,405,12929,313.25
-2014,meta_analysis,Meta-Analysis & Systematic Review,642,15477,414.81
-2016,meta_analysis,Meta-Analysis & Systematic Review,835,17286,483.05
-2018,meta_analysis,Meta-Analysis & Systematic Review,1145,19971,573.33
-2020,meta_analysis,Meta-Analysis & Systematic Review,1613,27171,593.65
-2022,meta_analysis,Meta-Analysis & Systematic Review,2241,35622,629.11
-2024,meta_analysis,Meta-Analysis & Systematic Review,2407,33098,727.23
-2026,meta_analysis,Meta-Analysis & Systematic Review,3593,49323,728.46
+year,method_id,method_name,method_group,paper_count,total_psychology_papers_with_abstract,rate_per_10k_papers
+1975,anova_nhst,Classical ANOVA / ANCOVA,classical,7,956,73.22
+1980,anova_nhst,Classical ANOVA / ANCOVA,classical,9,1266,71.09
+1985,anova_nhst,Classical ANOVA / ANCOVA,classical,13,1662,78.22
+1990,anova_nhst,Classical ANOVA / ANCOVA,classical,25,3091,80.88
+1995,anova_nhst,Classical ANOVA / ANCOVA,classical,23,3711,61.98
+2000,anova_nhst,Classical ANOVA / ANCOVA,classical,48,5198,92.34
+2004,anova_nhst,Classical ANOVA / ANCOVA,classical,61,6802,89.68
+2006,anova_nhst,Classical ANOVA / ANCOVA,classical,88,8736,100.73
+2008,anova_nhst,Classical ANOVA / ANCOVA,classical,94,10194,92.21
+2010,anova_nhst,Classical ANOVA / ANCOVA,classical,121,11188,108.15
+2012,anova_nhst,Classical ANOVA / ANCOVA,classical,170,13716,123.94
+2014,anova_nhst,Classical ANOVA / ANCOVA,classical,173,16290,106.2
+2016,anova_nhst,Classical ANOVA / ANCOVA,classical,246,18211,135.08
+2018,anova_nhst,Classical ANOVA / ANCOVA,classical,283,20846,135.76
+2020,anova_nhst,Classical ANOVA / ANCOVA,classical,411,27922,147.2
+2022,anova_nhst,Classical ANOVA / ANCOVA,classical,550,36634,150.13
+2024,anova_nhst,Classical ANOVA / ANCOVA,classical,591,34000,173.82
+2026,anova_nhst,Classical ANOVA / ANCOVA,classical,1301,50344,258.42
+1975,factor_analysis,Factor Analysis (EFA / PCA),classical,10,956,104.6
+1980,factor_analysis,Factor Analysis (EFA / PCA),classical,12,1266,94.79
+1985,factor_analysis,Factor Analysis (EFA / PCA),classical,11,1662,66.19
+1990,factor_analysis,Factor Analysis (EFA / PCA),classical,24,3091,77.64
+1995,factor_analysis,Factor Analysis (EFA / PCA),classical,48,3711,129.35
+2000,factor_analysis,Factor Analysis (EFA / PCA),classical,64,5198,123.12
+2004,factor_analysis,Factor Analysis (EFA / PCA),classical,104,6802,152.9
+2006,factor_analysis,Factor Analysis (EFA / PCA),classical,122,8736,139.65
+2008,factor_analysis,Factor Analysis (EFA / PCA),classical,171,10194,167.75
+2010,factor_analysis,Factor Analysis (EFA / PCA),classical,207,11188,185.02
+2012,factor_analysis,Factor Analysis (EFA / PCA),classical,250,13716,182.27
+2014,factor_analysis,Factor Analysis (EFA / PCA),classical,314,16290,192.76
+2016,factor_analysis,Factor Analysis (EFA / PCA),classical,378,18211,207.57
+2018,factor_analysis,Factor Analysis (EFA / PCA),classical,470,20846,225.46
+2020,factor_analysis,Factor Analysis (EFA / PCA),classical,609,27922,218.11
+2022,factor_analysis,Factor Analysis (EFA / PCA),classical,852,36634,232.57
+2024,factor_analysis,Factor Analysis (EFA / PCA),classical,759,34000,223.24
+2026,factor_analysis,Factor Analysis (EFA / PCA),classical,1402,50344,278.48
+1975,irt,Item Response Theory (IRT),classical,0,956,0.0
+1980,irt,Item Response Theory (IRT),classical,0,1266,0.0
+1985,irt,Item Response Theory (IRT),classical,0,1662,0.0
+1990,irt,Item Response Theory (IRT),classical,0,3091,0.0
+1995,irt,Item Response Theory (IRT),classical,1,3711,2.69
+2000,irt,Item Response Theory (IRT),classical,8,5198,15.39
+2004,irt,Item Response Theory (IRT),classical,8,6802,11.76
+2006,irt,Item Response Theory (IRT),classical,22,8736,25.18
+2008,irt,Item Response Theory (IRT),classical,17,10194,16.68
+2010,irt,Item Response Theory (IRT),classical,27,11188,24.13
+2012,irt,Item Response Theory (IRT),classical,41,13716,29.89
+2014,irt,Item Response Theory (IRT),classical,63,16290,38.67
+2016,irt,Item Response Theory (IRT),classical,76,18211,41.73
+2018,irt,Item Response Theory (IRT),classical,103,20846,49.41
+2020,irt,Item Response Theory (IRT),classical,111,27922,39.75
+2022,irt,Item Response Theory (IRT),classical,136,36634,37.12
+2024,irt,Item Response Theory (IRT),classical,154,34000,45.29
+2026,irt,Item Response Theory (IRT),classical,165,50344,32.77
+1975,meta_analysis,Meta-Analysis & Systematic Review,core,1,956,10.46
+1980,meta_analysis,Meta-Analysis & Systematic Review,core,1,1266,7.9
+1985,meta_analysis,Meta-Analysis & Systematic Review,core,4,1662,24.07
+1990,meta_analysis,Meta-Analysis & Systematic Review,core,9,3091,29.12
+1995,meta_analysis,Meta-Analysis & Systematic Review,core,25,3711,67.37
+2000,meta_analysis,Meta-Analysis & Systematic Review,core,60,5198,115.43
+2004,meta_analysis,Meta-Analysis & Systematic Review,core,102,6802,149.96
+2006,meta_analysis,Meta-Analysis & Systematic Review,core,152,8736,173.99
+2008,meta_analysis,Meta-Analysis & Systematic Review,core,225,10194,220.72
+2010,meta_analysis,Meta-Analysis & Systematic Review,core,275,11188,245.8
+2012,meta_analysis,Meta-Analysis & Systematic Review,core,421,13716,306.94
+2014,meta_analysis,Meta-Analysis & Systematic Review,core,674,16290,413.75
+2016,meta_analysis,Meta-Analysis & Systematic Review,core,855,18211,469.5
+2018,meta_analysis,Meta-Analysis & Systematic Review,core,1172,20846,562.22
+2020,meta_analysis,Meta-Analysis & Systematic Review,core,1641,27922,587.71
+2022,meta_analysis,Meta-Analysis & Systematic Review,core,2306,36634,629.47
+2024,meta_analysis,Meta-Analysis & Systematic Review,core,2454,34000,721.76
+2026,meta_analysis,Meta-Analysis & Systematic Review,core,3631,50344,721.24
+1975,sem,Structural Equation Modeling (SEM),core,0,956,0.0
+1980,sem,Structural Equation Modeling (SEM),core,1,1266,7.9
+1985,sem,Structural Equation Modeling (SEM),core,2,1662,12.03
+1990,sem,Structural Equation Modeling (SEM),core,6,3091,19.41
+1995,sem,Structural Equation Modeling (SEM),core,16,3711,43.12
+2000,sem,Structural Equation Modeling (SEM),core,63,5198,121.2
+2004,sem,Structural Equation Modeling (SEM),core,84,6802,123.49
+2006,sem,Structural Equation Modeling (SEM),core,113,8736,129.35
+2008,sem,Structural Equation Modeling (SEM),core,184,10194,180.5
+2010,sem,Structural Equation Modeling (SEM),core,198,11188,176.98
+2012,sem,Structural Equation Modeling (SEM),core,280,13716,204.14
+2014,sem,Structural Equation Modeling (SEM),core,388,16290,238.18
+2016,sem,Structural Equation Modeling (SEM),core,467,18211,256.44
+2018,sem,Structural Equation Modeling (SEM),core,610,20846,292.62
+2020,sem,Structural Equation Modeling (SEM),core,839,27922,300.48
+2022,sem,Structural Equation Modeling (SEM),core,1423,36634,388.44
+2024,sem,Structural Equation Modeling (SEM),core,1298,34000,381.76
+2026,sem,Structural Equation Modeling (SEM),core,3366,50344,668.6
+1975,mixed_effects,Multilevel / Mixed-Effects Models,core,0,956,0.0
+1980,mixed_effects,Multilevel / Mixed-Effects Models,core,0,1266,0.0
+1985,mixed_effects,Multilevel / Mixed-Effects Models,core,0,1662,0.0
+1990,mixed_effects,Multilevel / Mixed-Effects Models,core,1,3091,3.24
+1995,mixed_effects,Multilevel / Mixed-Effects Models,core,1,3711,2.69
+2000,mixed_effects,Multilevel / Mixed-Effects Models,core,8,5198,15.39
+2004,mixed_effects,Multilevel / Mixed-Effects Models,core,17,6802,24.99
+2006,mixed_effects,Multilevel / Mixed-Effects Models,core,27,8736,30.91
+2008,mixed_effects,Multilevel / Mixed-Effects Models,core,49,10194,48.07
+2010,mixed_effects,Multilevel / Mixed-Effects Models,core,57,11188,50.95
+2012,mixed_effects,Multilevel / Mixed-Effects Models,core,106,13716,77.28
+2014,mixed_effects,Multilevel / Mixed-Effects Models,core,164,16290,100.68
+2016,mixed_effects,Multilevel / Mixed-Effects Models,core,194,18211,106.53
+2018,mixed_effects,Multilevel / Mixed-Effects Models,core,261,20846,125.2
+2020,mixed_effects,Multilevel / Mixed-Effects Models,core,371,27922,132.87
+2022,mixed_effects,Multilevel / Mixed-Effects Models,core,491,36634,134.03
+2024,mixed_effects,Multilevel / Mixed-Effects Models,core,526,34000,154.71
+2026,mixed_effects,Multilevel / Mixed-Effects Models,core,1158,50344,230.02
+1975,bayesian,Bayesian Inference,core,0,956,0.0
+1980,bayesian,Bayesian Inference,core,0,1266,0.0
+1985,bayesian,Bayesian Inference,core,1,1662,6.02
+1990,bayesian,Bayesian Inference,core,1,3091,3.24
+1995,bayesian,Bayesian Inference,core,3,3711,8.08
+2000,bayesian,Bayesian Inference,core,4,5198,7.7
+2004,bayesian,Bayesian Inference,core,10,6802,14.7
+2006,bayesian,Bayesian Inference,core,20,8736,22.89
+2008,bayesian,Bayesian Inference,core,20,10194,19.62
+2010,bayesian,Bayesian Inference,core,28,11188,25.03
+2012,bayesian,Bayesian Inference,core,70,13716,51.04
+2014,bayesian,Bayesian Inference,core,87,16290,53.41
+2016,bayesian,Bayesian Inference,core,113,18211,62.05
+2018,bayesian,Bayesian Inference,core,169,20846,81.07
+2020,bayesian,Bayesian Inference,core,201,27922,71.99
+2022,bayesian,Bayesian Inference,core,295,36634,80.53
+2024,bayesian,Bayesian Inference,core,295,34000,86.76
+2026,bayesian,Bayesian Inference,core,492,50344,97.73
+1975,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,0,956,0.0
+1980,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,0,1266,0.0
+1985,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,0,1662,0.0
+1990,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,0,3091,0.0
+1995,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,0,3711,0.0
+2000,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,0,5198,0.0
+2004,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,1,6802,1.47
+2006,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,4,8736,4.58
+2008,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,3,10194,2.94
+2010,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,4,11188,3.58
+2012,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,8,13716,5.83
+2014,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,22,16290,13.51
+2016,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,45,18211,24.71
+2018,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,93,20846,44.61
+2020,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,231,27922,82.73
+2022,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,526,36634,143.58
+2024,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,643,34000,189.12
+2026,ml_nlp_llm,Machine Learning & NLP/LLMs,emerging,1306,50344,259.42
+1975,network_psych,Network Psychometrics,emerging,0,956,0.0
+1980,network_psych,Network Psychometrics,emerging,0,1266,0.0
+1985,network_psych,Network Psychometrics,emerging,0,1662,0.0
+1990,network_psych,Network Psychometrics,emerging,0,3091,0.0
+1995,network_psych,Network Psychometrics,emerging,0,3711,0.0
+2000,network_psych,Network Psychometrics,emerging,1,5198,1.92
+2004,network_psych,Network Psychometrics,emerging,3,6802,4.41
+2006,network_psych,Network Psychometrics,emerging,0,8736,0.0
+2008,network_psych,Network Psychometrics,emerging,1,10194,0.98
+2010,network_psych,Network Psychometrics,emerging,2,11188,1.79
+2012,network_psych,Network Psychometrics,emerging,6,13716,4.37
+2014,network_psych,Network Psychometrics,emerging,19,16290,11.66
+2016,network_psych,Network Psychometrics,emerging,24,18211,13.18
+2018,network_psych,Network Psychometrics,emerging,50,20846,23.99
+2020,network_psych,Network Psychometrics,emerging,102,27922,36.53
+2022,network_psych,Network Psychometrics,emerging,204,36634,55.69
+2024,network_psych,Network Psychometrics,emerging,288,34000,84.71
+2026,network_psych,Network Psychometrics,emerging,708,50344,140.63
+1975,causal_inf,Causal Inference (DAGs/PS/IV),emerging,0,956,0.0
+1980,causal_inf,Causal Inference (DAGs/PS/IV),emerging,0,1266,0.0
+1985,causal_inf,Causal Inference (DAGs/PS/IV),emerging,0,1662,0.0
+1990,causal_inf,Causal Inference (DAGs/PS/IV),emerging,0,3091,0.0
+1995,causal_inf,Causal Inference (DAGs/PS/IV),emerging,0,3711,0.0
+2000,causal_inf,Causal Inference (DAGs/PS/IV),emerging,2,5198,3.85
+2004,causal_inf,Causal Inference (DAGs/PS/IV),emerging,3,6802,4.41
+2006,causal_inf,Causal Inference (DAGs/PS/IV),emerging,4,8736,4.58
+2008,causal_inf,Causal Inference (DAGs/PS/IV),emerging,10,10194,9.81
+2010,causal_inf,Causal Inference (DAGs/PS/IV),emerging,16,11188,14.3
+2012,causal_inf,Causal Inference (DAGs/PS/IV),emerging,19,13716,13.85
+2014,causal_inf,Causal Inference (DAGs/PS/IV),emerging,30,16290,18.42
+2016,causal_inf,Causal Inference (DAGs/PS/IV),emerging,36,18211,19.77
+2018,causal_inf,Causal Inference (DAGs/PS/IV),emerging,49,20846,23.51
+2020,causal_inf,Causal Inference (DAGs/PS/IV),emerging,84,27922,30.08
+2022,causal_inf,Causal Inference (DAGs/PS/IV),emerging,96,36634,26.21
+2024,causal_inf,Causal Inference (DAGs/PS/IV),emerging,214,34000,62.94
+2026,causal_inf,Causal Inference (DAGs/PS/IV),emerging,561,50344,111.43
+1975,ema_esm,EMA / Experience Sampling,emerging,0,956,0.0
+1980,ema_esm,EMA / Experience Sampling,emerging,0,1266,0.0
+1985,ema_esm,EMA / Experience Sampling,emerging,0,1662,0.0
+1990,ema_esm,EMA / Experience Sampling,emerging,0,3091,0.0
+1995,ema_esm,EMA / Experience Sampling,emerging,3,3711,8.08
+2000,ema_esm,EMA / Experience Sampling,emerging,4,5198,7.7
+2004,ema_esm,EMA / Experience Sampling,emerging,8,6802,11.76
+2006,ema_esm,EMA / Experience Sampling,emerging,4,8736,4.58
+2008,ema_esm,EMA / Experience Sampling,emerging,14,10194,13.73
+2010,ema_esm,EMA / Experience Sampling,emerging,13,11188,11.62
+2012,ema_esm,EMA / Experience Sampling,emerging,26,13716,18.96
+2014,ema_esm,EMA / Experience Sampling,emerging,27,16290,16.57
+2016,ema_esm,EMA / Experience Sampling,emerging,55,18211,30.2
+2018,ema_esm,EMA / Experience Sampling,emerging,82,20846,39.34
+2020,ema_esm,EMA / Experience Sampling,emerging,153,27922,54.8
+2022,ema_esm,EMA / Experience Sampling,emerging,178,36634,48.59
+2024,ema_esm,EMA / Experience Sampling,emerging,222,34000,65.29
+2026,ema_esm,EMA / Experience Sampling,emerging,309,50344,61.38
+1975,prereg_open,Preregistration & Registered Reports,emerging,0,956,0.0
+1980,prereg_open,Preregistration & Registered Reports,emerging,0,1266,0.0
+1985,prereg_open,Preregistration & Registered Reports,emerging,0,1662,0.0
+1990,prereg_open,Preregistration & Registered Reports,emerging,0,3091,0.0
+1995,prereg_open,Preregistration & Registered Reports,emerging,1,3711,2.69
+2000,prereg_open,Preregistration & Registered Reports,emerging,4,5198,7.7
+2004,prereg_open,Preregistration & Registered Reports,emerging,1,6802,1.47
+2006,prereg_open,Preregistration & Registered Reports,emerging,3,8736,3.43
+2008,prereg_open,Preregistration & Registered Reports,emerging,5,10194,4.9
+2010,prereg_open,Preregistration & Registered Reports,emerging,2,11188,1.79
+2012,prereg_open,Preregistration & Registered Reports,emerging,3,13716,2.19
+2014,prereg_open,Preregistration & Registered Reports,emerging,8,16290,4.91
+2016,prereg_open,Preregistration & Registered Reports,emerging,20,18211,10.98
+2018,prereg_open,Preregistration & Registered Reports,emerging,108,20846,51.81
+2020,prereg_open,Preregistration & Registered Reports,emerging,276,27922,98.85
+2022,prereg_open,Preregistration & Registered Reports,emerging,446,36634,121.74
+2024,prereg_open,Preregistration & Registered Reports,emerging,511,34000,150.29
+2026,prereg_open,Preregistration & Registered Reports,emerging,660,50344,131.1
