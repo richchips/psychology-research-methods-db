@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Psychology Research Methods — Visual Timeline & Database</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f8fafc;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #7c3aed;
+      --link: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #db2777;
+      --chart-5: #ea580c;
+      --chart-6: #16a34a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --card: #111827;
+        --sidebar: #1e293b;
+        --border: #334155;
+        --card-border: #1f2937;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1120;
+        --accent: #a78bfa;
+        --link: #93c5fd;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --chart-1: #60a5fa;
+        --chart-2: #22d3ee;
+        --chart-3: #a78bfa;
+        --chart-4: #f472b6;
+        --chart-5: #fb923c;
+        --chart-6: #4ade80;
+      }
+    }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --background: light-dark(#f8fafc, #0b1120);
+        --card: light-dark(#ffffff, #111827);
+        --sidebar: light-dark(#f1f5f9, #1e293b);
+        --border: light-dark(#cbd5e1, #334155);
+        --card-border: light-dark(#e2e8f0, #1f2937);
+        --foreground: light-dark(#0f172a, #f1f5f9);
+        --muted-foreground: light-dark(#475569, #94a3b8);
+        --primary: light-dark(#2563eb, #60a5fa);
+        --primary-foreground: light-dark(#ffffff, #0b1120);
+        --accent: light-dark(#7c3aed, #a78bfa);
+        --link: light-dark(#1d4ed8, #93c5fd);
+        --success: light-dark(#16a34a, #4ade80);
+        --warning: light-dark(#d97706, #fbbf24);
+        --chart-1: light-dark(#2563eb, #60a5fa);
+        --chart-2: light-dark(#0891b2, #22d3ee);
+        --chart-3: light-dark(#7c3aed, #a78bfa);
+        --chart-4: light-dark(#db2777, #f472b6);
+        --chart-5: light-dark(#ea580c, #fb923c);
+        --chart-6: light-dark(#16a34a, #4ade80);
+      }
+    }
+
+
+    /* Accessible tabs with non-color underline indicator (WCAG 1.4.1) */
+    [role="tablist"] {
+      display: flex;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+      border-bottom: 1px solid var(--border);
+    }
+
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      padding: 0.65rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    [role="tab"]:hover {
+      color: var(--foreground);
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--foreground);
+    }
+
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--primary);
+    }
+
+    [role="tab"]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      border-radius: 4px;
+    }
+
+    /* Responsive container-query data table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 72vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+
+    .db-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.8125rem;
+    }
+
+    .db-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--card);
+    }
+
+    .db-table th,
+    .db-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+    }
+
+    .db-table thead th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted-foreground);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @container (width < 640px) {
+      .db-table,
+      .db-table thead,
+      .db-table tbody,
+      .db-table tr,
+      .db-table th,
+      .db-table td {
+        display: block;
+      }
+
+      .db-table thead {
+        display: none;
+      }
+
+      .db-table tr {
+        margin: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        overflow: hidden;
+        background: var(--card);
+      }
+
+      .db-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+        background: var(--sidebar);
+        font-weight: 600;
+      }
+
+      .db-table {
+        --label-2: "Journal & Subfield";
+        --label-3: "Research Design";
+        --label-4: "Statistical Methods";
+        --label-5: "Novel / Notable Technique";
+        --label-6: "Links";
+      }
+
+      .db-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; color: var(--muted-foreground); }
+      .db-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; color: var(--muted-foreground); }
+      .db-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; color: var(--muted-foreground); }
+      .db-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--muted-foreground); }
+      .db-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 600; color: var(--muted-foreground); }
+    }
+
+    /* Timeline spine */
+    .timeline-rail {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-rail::before {
+      content: "";
+      position: absolute;
+      left: 0.45rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -1.4rem;
+      top: 1.15rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 9999px;
+      border: 2px solid var(--background);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-medium text-[var(--foreground)]">Weekly Automation Active</span>
+          <span>Runs Mondays · 09:00 UK (Europe/London)</span>
+          <span>·</span>
+          <span>Last updated: 2026-12-30 (2026-W53)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          Psychology Research Methods, Designs &amp; Statistical Trends
+        </h1>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          Empirical 20-year PubMed adoption curves (2006–2026) paired with a live tracked database of psychology &amp; methodology studies.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs shrink-0">
+        <a href="https://docs.google.com/spreadsheets/d/1MQXzTZECtr_bD0LX8Swu7WmxTKxeQVX5EJu6-PUcCrE/edit" target="_blank" rel="noopener"
+           class="px-3 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--link)] hover:opacity-85 font-medium">
+          Open Google Sheet ↗
+        </a>
+        <a href="https://github.com/richchips/psychology-research-methods-db" target="_blank" rel="noopener"
+           class="px-3 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--link)] hover:opacity-85 font-medium">
+          GitHub Repo ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Summary KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Database summary metrics">
+      <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Tracked Studies</div>
+        <div id="kpi-studies" class="text-2xl font-semibold tabular-nums mt-0.5">—</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">10 flagship psych &amp; methods journals</div>
+      </div>
+      <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Novel Methods / Tools</div>
+        <div id="kpi-novel" class="text-2xl font-semibold tabular-nums mt-0.5 text-[var(--primary)]">—</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">New estimators, apps &amp; protocols</div>
+      </div>
+      <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Fastest 20-Yr Surge</div>
+        <div class="text-2xl font-semibold tabular-nums mt-0.5">ML / LLMs</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">4.8 → 255.7 per 10k papers (53×)</div>
+      </div>
+      <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">2026 PubMed Corpus</div>
+        <div class="text-2xl font-semibold tabular-nums mt-0.5">49,323</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">Indexed psychology papers (2006: 8,384)</div>
+      </div>
+    </section>
+
+    <!-- Primary Tab Navigation -->
+    <div>
+      <div role="tablist" aria-label="Dashboard sections" id="main-tablist">
+        <button type="button" role="tab" id="tab-trends" aria-selected="true" tabindex="0">
+          Trends Over Time (2006–2026)
+        </button>
+        <button type="button" role="tab" id="tab-timeline" aria-selected="false" tabindex="-1">
+          Visual Study Timeline
+        </button>
+        <button type="button" role="tab" id="tab-database" aria-selected="false" tabindex="-1">
+          Study Database Table
+        </button>
+        <button type="button" role="tab" id="tab-taxonomy" aria-selected="false" tabindex="-1">
+          Taxonomy &amp; Weekly Logs
+        </button>
+      </div>
+
+      <!-- PANEL 1: TRENDS OVER TIME -->
+      <section role="tabpanel" id="panel-trends" aria-labelledby="tab-trends">
+        <div class="pt-4 space-y-4">
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-semibold">20-Year Methodological Adoption Timeline (PubMed, 2006–2026)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">
+                  Empirical biennial publication prevalence across PubMed-indexed psychology literature. Hover any year to inspect values; click legend pills to isolate methods.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label class="text-[var(--muted-foreground)]">Metric:</label>
+                <select id="metric-select" class="px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-xs">
+                  <option value="per10k" selected>Rate per 10,000 Psychology Papers</option>
+                  <option value="counts">Raw Annual Publication Count</option>
+                  <option value="indexed">Growth Multiple (Relative to 2010 = 1×)</option>
+                </select>
+                <button type="button" data-preset="emerging" class="preset-btn px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">Emerging Wave</button>
+                <button type="button" data-preset="core" class="preset-btn px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">Core Stats</button>
+                <button type="button" data-preset="all" class="preset-btn px-2.5 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--background)] font-medium">All 9</button>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Line Chart -->
+            <div class="relative w-full overflow-x-auto">
+              <div id="trend-chart-container" class="min-w-[540px] w-full"></div>
+              <div id="chart-tooltip" class="hidden pointer-events-none absolute z-20 rounded-md bg-[var(--card)] border border-[var(--border)] shadow-lg p-2.5 text-xs max-w-[260px]"></div>
+            </div>
+
+            <!-- Clickable Series Legend -->
+            <div id="trend-legend" class="flex flex-wrap gap-2 pt-1"></div>
+
+            <!-- Historical Methodological Eras -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-[var(--card-border)] text-xs">
+              <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--card-border)]">
+                <div class="font-semibold text-[var(--foreground)]">2011–2016 · Credibility &amp; Replication Shift</div>
+                <p class="text-[var(--muted-foreground)] mt-1">Preregistration and Registered Reports emerge alongside Bayesian hypothesis testing and multilevel modeling replacing univariate ANOVA.</p>
+              </div>
+              <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--card-border)]">
+                <div class="font-semibold text-[var(--foreground)]">2016–2022 · Dynamic &amp; Network Psychometrics</div>
+                <p class="text-[var(--muted-foreground)] mt-1">Network psychometrics (0 → 54.5 per 10k), smartphone EMA/ESM, and causal inference (DAGs/IV/MR) enter mainstream clinical &amp; social science.</p>
+              </div>
+              <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--card-border)]">
+                <div class="font-semibold text-[var(--foreground)]">2023–2026 · ML, LLMs &amp; Surrogate Statistics</div>
+                <p class="text-[var(--muted-foreground)] mt-1">ML &amp; NLP/LLMs surge to 255.7 per 10k papers—powering automated text coding (BERTopic/LLMs), surrogate DSEM power analysis, and RE-EM trees.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Distribution Snapshot of Tracked December 2026 Studies -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-4">
+              <h3 class="text-sm font-semibold mb-3">Tracked Studies by Research Design</h3>
+              <div id="design-bars" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-4">
+              <h3 class="text-sm font-semibold mb-3">Tracked Studies by Statistical Method Family</h3>
+              <div id="stat-bars" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: VISUAL TIMELINE OF TRACKED STUDIES -->
+      <section role="tabpanel" id="panel-timeline" aria-labelledby="tab-timeline" hidden="until-found">
+        <div class="pt-4 space-y-4">
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+              <input id="tl-search" type="search" placeholder="Search titles, techniques (e.g., BERTopic, DSEM, Bayesian, ESMira, Confounds)..."
+                     class="flex-1 min-w-0 px-3 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)]" />
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] cursor-pointer select-none">
+                  <input id="tl-novel-only" type="checkbox" class="accent-[var(--primary)]" />
+                  <span>Novel Methods Only</span>
+                </label>
+                <button type="button" id="tl-filters-toggle" class="sm:hidden px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
+                  Filters ▾
+                </button>
+              </div>
+            </div>
+            <div id="tl-secondary-filters" class="hidden sm:grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <select id="tl-design" class="px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="">All Research Designs</option>
+              </select>
+              <select id="tl-stat" class="px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="">All Statistical Methods</option>
+              </select>
+              <select id="tl-journal" class="px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="">All Journals</option>
+              </select>
+            </div>
+            <div id="tl-count" class="text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+
+          <div id="timeline-feed" class="timeline-rail space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: FULL DATABASE TABLE -->
+      <section role="tabpanel" id="panel-database" aria-labelledby="tab-database" hidden="until-found">
+        <div class="pt-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <input id="tbl-search" type="search" placeholder="Filter table rows..."
+                   class="w-full sm:w-72 px-3 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]" />
+            <div class="flex items-center gap-2">
+              <span id="tbl-meta" class="text-[var(--muted-foreground)]"></span>
+              <button type="button" id="download-csv-btn"
+                      class="px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="db-table-caption" class="table-wrapper bg-[var(--card)]">
+            <table class="db-table">
+              <caption id="db-table-caption" class="sr-only">Tracked psychology research studies and methodology classifications</caption>
+              <thead>
+                <tr>
+                  <th data-sort="publication_date">Date &amp; Study ↕</th>
+                  <th data-sort="journal">Journal &amp; Subfield ↕</th>
+                  <th data-sort="research_design">Research Design ↕</th>
+                  <th>Statistical Methods</th>
+                  <th>New / Notable Technique</th>
+                  <th>Links</th>
+                </tr>
+              </thead>
+              <tbody id="db-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: TAXONOMY & WEEKLY LOGS -->
+      <section role="tabpanel" id="panel-taxonomy" aria-labelledby="tab-taxonomy" hidden="until-found">
+        <div class="pt-4 space-y-5">
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-semibold">Weekly Automation Run Log</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Schedule: Every Monday at 09:00 Europe/London</span>
+            </div>
+            <div id="weekly-logs-list" class="space-y-2.5 text-xs"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <h2 class="text-sm font-semibold">Standardized Research Designs (11)</h2>
+              <div id="tax-designs" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <h2 class="text-sm font-semibold">Standardized Statistical Methods (12)</h2>
+              <div id="tax-stats" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="text-xs text-[var(--muted-foreground)] pt-3 border-t border-[var(--card-border)] flex flex-wrap justify-between gap-2">
+      <span>Sources: NCBI PubMed (E-utilities) &amp; Europe PMC Open Access · Curated for Psychology Research Methods Tracker</span>
+      <span>Verify individual article licenses before reusing full text</span>
+    </footer>
+  </div>
+
+  <script>
+    const TRENDS_DATA = {"years": [2006, 2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026], "totals": [8384, 9742, 10738, 12929, 15477, 17286, 19971, 27171, 35622, 33098, 49323], "series": [{"id": "bayesian", "label": "Bayesian Inference", "counts": [8, 16, 21, 54, 63, 81, 129, 170, 240, 236, 430], "per10k": [9.54, 16.42, 19.56, 41.77, 40.71, 46.86, 64.59, 62.57, 67.37, 71.3, 87.18]}, {"id": "sem", "label": "Structural Equation Modeling (SEM)", "counts": [100, 151, 170, 235, 330, 427, 551, 756, 1347, 1239, 3288], "per10k": [119.27, 155.0, 158.32, 181.76, 213.22, 247.02, 275.9, 278.24, 378.14, 374.34, 666.63]}, {"id": "mixed_effects", "label": "Multilevel / Mixed-Effects Models", "counts": [24, 40, 50, 87, 129, 171, 236, 348, 457, 498, 1103], "per10k": [28.63, 41.06, 46.56, 67.29, 83.35, 98.92, 118.17, 128.08, 128.29, 150.46, 223.63]}, {"id": "ml_nlp_llm", "label": "Machine Learning & NLP/LLMs", "counts": [4, 2, 2, 7, 21, 41, 89, 221, 509, 611, 1261], "per10k": [4.77, 2.05, 1.86, 5.41, 13.57, 23.72, 44.56, 81.34, 142.89, 184.6, 255.66]}, {"id": "network_psych", "label": "Network Psychometrics", "counts": [0, 0, 2, 5, 17, 22, 46, 93, 194, 277, 698], "per10k": [0.0, 0.0, 1.86, 3.87, 10.98, 12.73, 23.03, 34.23, 54.46, 83.69, 141.52]}, {"id": "causal_inf", "label": "Causal Inference (DAGs/PS/IV)", "counts": [1, 7, 13, 15, 20, 31, 42, 78, 87, 209, 553], "per10k": [1.19, 7.19, 12.11, 11.6, 12.92, 17.93, 21.03, 28.71, 24.42, 63.15, 112.12]}, {"id": "ema_esm", "label": "EMA / Experience Sampling", "counts": [3, 14, 12, 23, 21, 51, 72, 132, 143, 185, 268], "per10k": [3.58, 14.37, 11.18, 17.79, 13.57, 29.5, 36.05, 48.58, 40.14, 55.89, 54.34]}, {"id": "prereg_open", "label": "Preregistration & Registered Reports", "counts": [3, 5, 2, 3, 7, 17, 105, 253, 391, 422, 558], "per10k": [3.58, 5.13, 1.86, 2.32, 4.52, 9.83, 52.58, 93.11, 109.76, 127.5, 113.13]}, {"id": "meta_analysis", "label": "Meta-Analysis & Systematic Review", "counts": [142, 209, 266, 405, 642, 835, 1145, 1613, 2241, 2407, 3593], "per10k": [169.37, 214.54, 247.72, 313.25, 414.81, 483.05, 573.33, 593.65, 629.11, 727.23, 728.46]}]};
+
+    const STUDIES_DATA = [{"study_id": "PMID:43242552", "publication_date": "2026-12-26", "publication_year": 2026, "title": "Point Null Hypothesis Testing: The Nonsense of Absence, Presence, and Beyond.", "authors": "Tendeiro JN", "journal": "Multivariate Behavioral Research", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Bayesian Inference & Hierarchical Modeling", "Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Critical reassessment of Bayesian point-null Bayes factors vs. frequentist NHST for inferring absence/presence of effects", "is_novel_method": true, "open_science_practices": "Methodological Critique", "summary": "Revisits point null hypotheses in both frequentist NHST and Bayesian Bayes factor frameworks, arguing that point-null Bayes factors do not reliably establish the literal absence or presence of psychological effects.", "doi_url": "https://doi.org/10.1080/00273171.2026.2776336", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43242552/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43227165", "publication_date": "2026-12-22", "publication_year": 2026, "title": "Exploring Human and AI Emotional Support Through Reframing of Negative Situations.", "authors": "Herderich A, Li JZ, Nair P et al.", "journal": "Psychological Science", "subfield": "Social & Affective", "research_design": "Randomized Experimental / RCT", "statistical_methods": ["Classical NHST / GLM / ANOVA & Equivalence Testing", "Machine Learning, Deep Learning & NLP / LLMs"], "new_or_notable_techniques": "Human-vs-LLM (GPT-4) real-time interactive cognitive reappraisal paradigm with objective & recipient ratings", "is_novel_method": true, "open_science_practices": "Multi-Study Experimental Design", "summary": "Compares trained Prolific human supporters against GPT-4 across vignette (N=868) and real-time interaction (N=386) experiments on cognitive reappraisal effectiveness, empathy, and novelty.", "doi_url": "https://doi.org/10.1177/09567976261511008", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43227165/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43227067", "publication_date": "2026-12-22", "publication_year": 2026, "title": "Confounds Protocols: Collecting and Analyzing Participant Explanations to Identify Confounds (and Sometimes Mechanisms).", "authors": "Banki D, Simonsohn U", "journal": "Psychological Science", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Qualitative & Thematic Analysis", "Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Confounds Protocols: 5-step structured procedure for collecting & analyzing open-ended participant explanations by default in experiments", "is_novel_method": true, "open_science_practices": "Replication & Experimental Validity Protocol", "summary": "Introduces the five-step Confounds Protocols to systematically collect and analyze participant explanations in psychological experiments, demonstrated across replications of three debated studies to expose confounds and mechanisms.", "doi_url": "https://doi.org/10.1177/09567976261506952", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43227067/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43225932", "publication_date": "2026-12-22", "publication_year": 2026, "title": "Humans adaptively delay planning using cognitive maps.", "authors": "Sharp PB, Eldar E", "journal": "Psychological Science", "subfield": "Cognitive", "research_design": "Randomized Experimental / RCT", "statistical_methods": ["Computational & Cognitive Process Modeling"], "new_or_notable_techniques": "Formalized metacontrol computational model of adaptive delayed planning over cognitive maps", "is_novel_method": true, "open_science_practices": "Preregistered", "summary": "Across two preregistered online Prolific studies (ages 18-77), uses a novel planning-initiation task paired with a formalized computational metacontrol model to show humans adaptively delay planning.", "doi_url": "https://doi.org/10.1177/09567976261508789", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43225932/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43225926", "publication_date": "2026-12-22", "publication_year": 2026, "title": "Why Is a Raven Like a Writing Desk? The Interplay of Visual and Semantic Characteristics of Animacy in Object Perception.", "authors": "\u00d3lafsd\u00f3ttir IM, Pitchford B, M\u00e4ekalle M et al.", "journal": "Psychological Science", "subfield": "Cognitive", "research_design": "Randomized Experimental / RCT", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs", "Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Deep neural-network (DNN) object-space stimulus sampling to orthogonally decouple visual appearance from semantic category", "is_novel_method": true, "open_science_practices": "Multi-Study Experimental Design", "summary": "Samples visual stimuli from a deep neural network object space to disentangle visual vs. semantic animacy across four object perception experiments.", "doi_url": "https://doi.org/10.1177/09567976261511007", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43225926/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43224079", "publication_date": "2026-12-21", "publication_year": 2026, "title": "Task-optimized models of sensory uncertainty reproduce human confidence judgements.", "authors": "Govindarajan LN, Alavilli S, McDermott JH", "journal": "Nature Human Behaviour", "subfield": "Computational Neuroscience", "research_design": "Neuroimaging / Psychophysiology & Computational Modeling", "statistical_methods": ["Computational & Cognitive Process Modeling", "Machine Learning, Deep Learning & NLP / LLMs"], "new_or_notable_techniques": "Stimulus-computable task-optimized probabilistic uncertainty models aligned with human perceptual confidence", "is_novel_method": true, "open_science_practices": "Computational Benchmarking", "summary": "Develops stimulus-computable, task-optimized neural models generating probability distributions over perceptual estimates and compares model-derived uncertainty with human confidence judgements.", "doi_url": "https://doi.org/10.1038/s41562-026-02624-z", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43224079/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43224078", "publication_date": "2026-12-21", "publication_year": 2026, "title": "Sibling relationship and psychopathology from childhood to emerging adulthood: a systematic review and meta-analysis.", "authors": "Jiang Z, Chen BB", "journal": "Nature Human Behaviour", "subfield": "Developmental & Clinical", "research_design": "Meta-Analysis / Systematic Review", "statistical_methods": ["Advanced Meta-Analytic & Publication Bias Methods", "Multilevel / Linear & Generalized Mixed-Effects Models"], "new_or_notable_techniques": "Large-scale multilevel meta-analysis (138 studies, N=79,048) with adapted Joanna Briggs risk-of-bias synthesis", "is_novel_method": false, "open_science_practices": "Systematic Review Protocol", "summary": "Synthesizes 138 studies (N=79,048) using multilevel meta-analysis to quantify associations between sibling relationship quality and psychopathology from childhood to emerging adulthood (r=0.18).", "doi_url": "https://doi.org/10.1038/s41562-026-02651-w", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43224078/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43224076", "publication_date": "2026-12-21", "publication_year": 2026, "title": "Population-specific brain charts reveal differences between Chinese and predominantly white participants from Europe, North America and Oceania.", "authors": "Sun L, Qin W, Liang X et al.", "journal": "Nature Human Behaviour", "subfield": "Computational Neuroscience", "research_design": "Neuroimaging / Psychophysiology & Computational Modeling", "statistical_methods": ["Multilevel / Linear & Generalized Mixed-Effects Models"], "new_or_notable_techniques": "Cross-population normative lifespan brain charting across 296 structural MRI phenotypes (n=43,037 vs n=56,339; 384 sites)", "is_novel_method": true, "open_science_practices": "Multi-Site Consortium Data", "summary": "Constructs population-specific lifespan normative brain charts across ages 0-100 from 43,037 Chinese participants across 384 sites and benchmarks them against 56,339 Western participants.", "doi_url": "https://doi.org/10.1038/s41562-026-02581-7", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43224076/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43218146", "publication_date": "2026-12-20", "publication_year": 2026, "title": "Lexicon- Versus LLM-Based Sentiment Extraction: Distributional, Psychometric, and Inferential Consequences for Longitudinal Text Analysis.", "authors": "Yuan J, Liu H, Tong X", "journal": "Multivariate Behavioral Research", "subfield": "Methodology & Quantitative", "research_design": "Psychometric / Measurement Validation", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs", "Bayesian Inference & Hierarchical Modeling"], "new_or_notable_techniques": "Between/within-person psychometric decomposition of LLM (LLaMA, Mistral) vs. lexicon sentiment paired with Bayesian TRACE longitudinal model", "is_novel_method": true, "open_science_practices": "Psychometric Benchmarking", "summary": "Benchmarks lexicon (AFINN, Bing) vs. LLM (LLaMA, Mistral) sentiment extraction on longitudinal text from 3,012 users, decomposing between- vs. within-person reliability and comparing Bayesian TRACE trajectory estimates.", "doi_url": "https://doi.org/10.1080/00273171.2026.2777076", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43218146/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43210701", "publication_date": "2026-12-18", "publication_year": 2026, "title": "Demographic Change Reminders Affect White Americans' Perceived Racial-Status Threat, but Not Their Downstream Sociopolitical Attitudes or Beliefs.", "authors": "Vishahan A, Crawford JT", "journal": "Psychological Science", "subfield": "Social & Personality", "research_design": "Registered Report / Large-Scale Replication", "statistical_methods": ["Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "High-powered direct experimental replications (N=966) testing manipulation check vs. downstream attitude mediation", "is_novel_method": false, "open_science_practices": "Direct Replication", "summary": "Conducts two well-powered replications (N=966 MTurk adults) showing demographic-shift reminders replicate perceived racial-status threat effects but fail to replicate downstream sociopolitical attitude changes.", "doi_url": "https://doi.org/10.1177/09567976261505442", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43210701/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43210560", "publication_date": "2026-12-18", "publication_year": 2026, "title": "Mimicry and Prosocial behavior: A direct replication and extension of van Baaren, Holland, Kawakami, and van Knippenberg (2004).", "authors": "Westfal M, Mischkowski D, Crusius J et al.", "journal": "Psychological Science", "subfield": "Social & Personality", "research_design": "Registered Report / Large-Scale Replication", "statistical_methods": ["Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Direct replication + conceptual extension incorporating Social Value Orientation (SVO) motive decomposition", "is_novel_method": false, "open_science_practices": "Direct Replication", "summary": "High-powered direct replication and extension (N=317) of van Baaren et al. (2004) adding Social Value Orientation to distinguish prosociality, inequality aversion, and joint gain maximization.", "doi_url": "https://doi.org/10.1177/09567976261504331", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43210560/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43204665", "publication_date": "2026-12-17", "publication_year": 2026, "title": "Appraising the Strength of Association of Interactions in Multifactor Covariance Analysis: Conditional and Unconditional Test Procedures and Sample Size Determinations.", "authors": "Shieh G", "journal": "Multivariate Behavioral Research", "subfield": "Methodology & Quantitative", "research_design": "Monte Carlo Simulation / Methodological Evaluation", "statistical_methods": ["Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Conditional and unconditional nearly-unbiased eta-squared estimators & power functions for multifactor ANCOVA interactions", "is_novel_method": true, "open_science_practices": "Monte Carlo Validation", "summary": "Derives conditional and unconditional eta-squared effect-size estimators, negligible-effect tests, and sample size determination procedures for multifactor ANCOVA interactions, validated via Monte Carlo simulations.", "doi_url": "https://doi.org/10.1080/00273171.2026.2776352", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43204665/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43203255", "publication_date": "2026-12-17", "publication_year": 2026, "title": "A fusion cascade for predictor selection in linear regression.", "authors": "Noel Y", "journal": "Psychological Methods", "subfield": "Methodology & Quantitative", "research_design": "Monte Carlo Simulation / Methodological Evaluation", "statistical_methods": ["Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Fusion Cascade: sequentially rejective regression predictor selection with Monte Carlo-calibrated FWER guarantee and closed-form 32-parameter critical value approximation", "is_novel_method": true, "open_science_practices": "Monte Carlo Validation", "summary": "Introduces the fusion cascade for linear regression variable selection, offering a Monte Carlo-calibrated family-wise error guarantee against spurious selection alongside a fast closed-form approximation.", "doi_url": "https://doi.org/10.1037/met0000886", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43203255/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43203226", "publication_date": "2026-12-17", "publication_year": 2026, "title": "Competition for guidance of attention by long-term memory and working memory: Implications for template maintenance, implementation, and combination.", "authors": "Hollingworth A, Kershner AM", "journal": "Journal of Experimental Psychology: General", "subfield": "Cognitive", "research_design": "Randomized Experimental / RCT", "statistical_methods": ["Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Two-session LTM vs. VWM template-competition visual search paradigm", "is_novel_method": false, "open_science_practices": "Multi-Experiment Design", "summary": "Uses a three-experiment visual search paradigm pitting learned long-term memory templates against active visual working memory templates to measure attentional priority combination.", "doi_url": "https://doi.org/10.1037/xge0002039", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43203226/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43199765", "publication_date": "2026-12-16", "publication_year": 2026, "title": "Language priming in the wild: Using a mobile app for online data collection.", "authors": "Heyselaar E, Wheeldon L, Gilani S et al.", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Ecological Momentary Assessment (EMA) / Experience Sampling", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs", "Multilevel / Linear & Generalized Mixed-Effects Models"], "new_or_notable_techniques": "Smartphone syntactic priming app combining automated speech transcription & automated syntactic classification in the wild", "is_novel_method": true, "open_science_practices": "Open Access; Remote Mobile Data Collection", "summary": "Validates a smartphone app that delivers picture-description syntactic priming tasks remotely with automated speech transcription and syntactic classification across short- and long-term priming intervals.", "doi_url": "https://doi.org/10.3758/s13428-026-03233-4", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43199765/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43199735", "publication_date": "2026-12-16", "publication_year": 2026, "title": "Multidimensional scaling growth profile analysis: A tutorial for exploring dimensions of within-person change using R.", "authors": "Ding C", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Structural Equation Modeling (SEM) & Latent Variables", "Multilevel / Linear & Generalized Mixed-Effects Models"], "new_or_notable_techniques": "Multidimensional Scaling (MDS) Growth Profile Analysis in R for exploratory data-derived shapes of within-person longitudinal change", "is_novel_method": true, "open_science_practices": "R Tutorial", "summary": "Presents an R tutorial on multidimensional scaling (MDS) growth profile analysis, deriving individual level and continuous profile-weight parameters from time-by-time distance matrices to explore within-person change heterogeneity.", "doi_url": "https://doi.org/10.3758/s13428-026-03268-7", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43199735/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43199728", "publication_date": "2026-12-16", "publication_year": 2026, "title": "A fully automatic codification tool for the property listing task.", "authors": "Chaigneau SE, Ramos D, Canessa E et al.", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs"], "new_or_notable_techniques": "FACT (Fully Automatic Codification Tool) for automated standardization of noisy free-text Property Listing Task (PLT) responses", "is_novel_method": true, "open_science_practices": "Automated Research Software", "summary": "Introduces FACT, an automated NLP codification tool that standardizes noisy participant-generated semantic property descriptions in Property Listing Tasks without manual human coding.", "doi_url": "https://doi.org/10.3758/s13428-026-03270-z", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43199728/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43199707", "publication_date": "2026-12-16", "publication_year": 2026, "title": "The 14-item Everyday Problems Test (EPT-14): A revised assessment tool for problem solving in an everyday context.", "authors": "Reinhartz A, Strobach T, Hyde ERA et al.", "journal": "Behavior Research Methods", "subfield": "Cognitive", "research_design": "Psychometric / Measurement Validation", "statistical_methods": ["Item Response Theory (IRT) & Computerized Adaptive Testing", "Structural Equation Modeling (SEM) & Latent Variables"], "new_or_notable_techniques": "Cross-national computerized EPT-14 assessment validated across English (UK), French (Canada), and German (Germany)", "is_novel_method": false, "open_science_practices": "Open Access; Cross-Cultural Validation", "summary": "Develops and validates a brief (<15 min) computerized Everyday Problems Test (EPT-14) for remote and lab use across three languages and countries.", "doi_url": "https://doi.org/10.3758/s13428-026-03231-6", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43199707/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43202173", "publication_date": "2026-12-15", "publication_year": 2026, "title": "Exploring Depression in Daily Life via Machine Learning: Short-Term Correlates of Daily Affect in a National Diary Study of U.S. Adults.", "authors": "Lee SA, Fisher Z, Almeida DM", "journal": "Clinical Psychological Science", "subfield": "Clinical", "research_design": "Ecological Momentary Assessment (EMA) / Experience Sampling", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs", "Multilevel / Linear & Generalized Mixed-Effects Models"], "new_or_notable_techniques": "Random Effects / Expectation Maximization (RE-EM) tree models combining decision trees with multilevel random effects on 20,443 daily diaries", "is_novel_method": true, "open_science_practices": "Secondary Archival National Dataset (MIDUS)", "summary": "Applies Random Effects/Expectation Maximization (RE-EM) tree models to 20,443 daily diary observations (N=2,799 U.S. adults in MIDUS) to identify nonlinear predictors of daily positive and negative affect in depression.", "doi_url": "https://doi.org/10.1177/21677026261505868", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43202173/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43185434", "publication_date": "2026-12-14", "publication_year": 2026, "title": "Reciprocal effects between loneliness and self-esteem across time.", "authors": "Tang Y, Brickau D, Orth U et al.", "journal": "Journal of Personality and Social Psychology", "subfield": "Social & Personality", "research_design": "Longitudinal / Panel Cohort", "statistical_methods": ["Structural Equation Modeling (SEM) & Latent Variables"], "new_or_notable_techniques": "Continuous-time longitudinal modeling separating within-person dynamics from between-person differences across irregular intervals (17-year panel, N=19,841)", "is_novel_method": true, "open_science_practices": "Large-Scale Representative Panel (LISS)", "summary": "Uses continuous-time structural modeling across two large longitudinal panel studies (including 17-year Dutch LISS, N=19,841) to disentangle within-person reciprocal dynamics between loneliness and self-esteem.", "doi_url": "https://doi.org/10.1037/pspp0000628", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43185434/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43185426", "publication_date": "2026-12-14", "publication_year": 2026, "title": "Cattell-Horn-Carroll-based perspectives on the Flynn effect: A meta-analysis on generational IQ test score changes (1909-2024).", "authors": "Oberleiter S, Fries J, Heller J et al.", "journal": "Psychological Bulletin", "subfield": "Cognitive", "research_design": "Meta-Analysis / Systematic Review", "statistical_methods": ["Multiverse Analysis & Specification Curve", "Advanced Meta-Analytic & Publication Bias Methods", "Structural Equation Modeling (SEM) & Latent Variables"], "new_or_notable_techniques": "First formal multiverse meta-analysis of the Flynn effect (1909\u20132024) integrating Cattell-Horn-Carroll intelligence factors and measurement invariance", "is_novel_method": true, "open_science_practices": "Multiverse Robustness Analysis", "summary": "Conducts a formal multiverse meta-analysis of generational IQ test score changes from 1909 to 2024 within the Cattell-Horn-Carroll framework while explicitly accounting for measurement invariance.", "doi_url": "https://doi.org/10.1037/bul0000541", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43185426/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43177722", "publication_date": "2026-12-11", "publication_year": 2026, "title": "A Reconsideration of the Hierarchical Linear Model for Estimating Reliable Individual Change.", "authors": "Polad V, Bauer DJ, Laurenceau JP", "journal": "Multivariate Behavioral Research", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Multilevel / Linear & Generalized Mixed-Effects Models", "Bayesian Inference & Hierarchical Modeling"], "new_or_notable_techniques": "Empirical Bayes (EB) individual slope estimates from hierarchical linear models as an improved multi-wave alternative to Jacobson-Truax RCI", "is_novel_method": true, "open_science_practices": "Clinical Measurement Methodology", "summary": "Re-evaluates hierarchical linear model Empirical Bayes individual slope estimates as a principled multi-timepoint alternative to the two-wave Reliable Change Index (RCI) for clinical individual-level change.", "doi_url": "https://doi.org/10.1080/00273171.2026.2777074", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43177722/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43167371", "publication_date": "2026-12-10", "publication_year": 2026, "title": "Training activists in nonviolent action reduced state violence in Sudan.", "authors": "Amat C, Pinckney J, Kanu J", "journal": "Nature Human Behaviour", "subfield": "Social & Political", "research_design": "Randomized Experimental / RCT", "statistical_methods": ["Causal Inference (DAGs, Propensity Scores, IV, DiD)", "Qualitative & Thematic Analysis"], "new_or_notable_techniques": "Multi-state field RCT (N=2,400 across 13 states in Sudan) triangulating pre/post surveys, citizen-journalist event logs, and qualitative interviews", "is_novel_method": false, "open_science_practices": "Mixed-Methods Field RCT", "summary": "Evaluates nonviolent action training via a field randomized controlled trial across 13 Sudanese states (N=2,400), combining pre/post surveys, citizen-journalist local event datasets, and in-depth interviews.", "doi_url": "https://doi.org/10.1038/s41562-026-02633-y", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43167371/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43165380", "publication_date": "2026-12-10", "publication_year": 2026, "title": "Power prediction and sample size planning for dynamic structural equation modeling: A machine learning approach using the shiny app DSEMpwr.", "authors": "Li M, Xiao Y, Liu H", "journal": "Psychological Methods", "subfield": "Methodology & Quantitative", "research_design": "Monte Carlo Simulation / Methodological Evaluation", "statistical_methods": ["Structural Equation Modeling (SEM) & Latent Variables", "Machine Learning, Deep Learning & NLP / LLMs"], "new_or_notable_techniques": "DSEMpwr Shiny app: ML surrogate modeling framework turning expensive Dynamic SEM Monte Carlo power analysis into fast ML power prediction", "is_novel_method": true, "open_science_practices": "Open-Source Shiny App (DSEMpwr)", "summary": "Reformulates computationally costly Dynamic Structural Equation Modeling (DSEM) power analysis into a machine learning surrogate prediction task, delivered via the DSEMpwr Shiny application.", "doi_url": "https://doi.org/10.1037/met0000883", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43165380/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43165312", "publication_date": "2026-12-10", "publication_year": 2026, "title": "Age-graded and retirement-related interest development in later adulthood.", "authors": "Roemer L, Schwaba T, Nye CD", "journal": "Journal of Personality and Social Psychology", "subfield": "Developmental & Personality", "research_design": "Longitudinal / Panel Cohort", "statistical_methods": ["Multilevel / Linear & Generalized Mixed-Effects Models"], "new_or_notable_techniques": "Joint longitudinal multilevel modeling + Generalized Additive Models (GAMs) for nonlinear lifespan interest trajectories (10-year panel, N=3,604)", "is_novel_method": false, "open_science_practices": "Representative Longitudinal Panel", "summary": "Combines longitudinal multilevel models and generalized additive models (GAMs) across three waves over 10 years (N=3,604 German adults aged 50-67) to map nonlinear interest declines and retirement effects.", "doi_url": "https://doi.org/10.1037/pspp0000624", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43165312/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43164118", "publication_date": "2026-12-10", "publication_year": 2026, "title": "Historical Perspective, Challenges, and Looking Forward: Commentary on Autoregressive Latent Trajectory Models: An Assessment 25 Years Later.", "authors": "Grimm KJ, Cleaver M", "journal": "Psychometrika", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Structural Equation Modeling (SEM) & Latent Variables"], "new_or_notable_techniques": "25-year retrospective synthesis of Autoregressive Latent Trajectory (ALT) models linking lagged dynamic effects and growth trajectories", "is_novel_method": false, "open_science_practices": "Historical Methodological Review", "summary": "Assesses 25 years of Autoregressive Latent Trajectory (ALT) modeling in developmental psychology, tracing how ALT shaped modern within-person dynamic and latent growth SEM frameworks.", "doi_url": "https://doi.org/10.1017/psy.2026.10162", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43164118/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43161500", "publication_date": "2026-12-09", "publication_year": 2026, "title": "Praasper: VAD-enhanced automatic speech annotation for psycholinguistic research.", "authors": "Liu Z, Yamashita T, Zhang H", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs"], "new_or_notable_techniques": "Praasper: Voice Activity Detection (VAD) + Whisper ASR pipeline yielding high-temporal-precision timestamped speech annotations without forced aligners", "is_novel_method": true, "open_science_practices": "Open Research Pipeline", "summary": "Introduces Praasper, a voice activity detection (VAD)-enhanced automatic speech recognition pipeline producing precise timestamped speech transcripts directly from raw psycholinguistic audio.", "doi_url": "https://doi.org/10.3758/s13428-026-03273-w", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43161500/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43159048", "publication_date": "2026-12-09", "publication_year": 2026, "title": "Developmental Changes in the Precision of Children's Representations of English Noun Meanings.", "authors": "Long B, Ma WA, Tan AWM et al.", "journal": "Psychological Science", "subfield": "Developmental", "research_design": "Observational / Cross-Sectional Survey", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs", "Multilevel / Linear & Generalized Mixed-Effects Models"], "new_or_notable_techniques": "Multimodal language-model similarity-calibrated distractor paradigm measuring semantic precision across N=3,995 children (ages 3-14)", "is_novel_method": true, "open_science_practices": "Large-Scale Developmental Dataset", "summary": "Uses a multimodal language model to systematically calibrate high-, medium-, and low-similarity picture distractors across 108 nouns in N=3,995 children and N=210 adults to measure developmental semantic precision.", "doi_url": "https://doi.org/10.1177/09567976261498041", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43159048/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43156127", "publication_date": "2026-12-09", "publication_year": 2026, "title": "Decomposing Responses and Response Times into Psychological Constructs and Response Style by Integrating Psychometric and Computational Modeling.", "authors": "Kang I", "journal": "Psychometrika", "subfield": "Methodology & Quantitative", "research_design": "Psychometric / Measurement Validation", "statistical_methods": ["Item Response Theory (IRT) & Computerized Adaptive Testing", "Computational & Cognitive Process Modeling"], "new_or_notable_techniques": "Joint IRT + diffusion-based computational model decomposing item responses and response times into substantive traits vs. response styles", "is_novel_method": true, "open_science_practices": "Psychometric-Cognitive Model Integration", "summary": "Integrates item response theory (IRT) with diffusion-based computational modeling to jointly analyze item responses and response times, separating substantive construct traits from response styles.", "doi_url": "https://doi.org/10.1017/psy.2026.10164", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43156127/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43155291", "publication_date": "2026-12-08", "publication_year": 2026, "title": "Necessary condition analysis with psychological data: A psychometric critique.", "authors": "Feraco T, Toffalini E", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Monte Carlo Simulation / Methodological Evaluation", "statistical_methods": ["Structural Equation Modeling (SEM) & Latent Variables", "Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Unified psychometric simulation audit showing Necessary Condition Analysis (NCA) artifacts from ordinal scaling, skewness, and range restriction", "is_novel_method": true, "open_science_practices": "Simulation Audit", "summary": "Uses a unified latent-variable simulation framework to show that Necessary Condition Analysis (NCA) estimates are highly distorted by measurement error, ordinal thresholds, skewness, and range restriction.", "doi_url": "https://doi.org/10.3758/s13428-026-03272-x", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43155291/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43149909", "publication_date": "2026-12-07", "publication_year": 2026, "title": "Identifying themes in open-ended survey responses using BERTopic: A tutorial for behavioral, social, and educational researchers.", "authors": "Wang CA, Zhang Y, Maeda Y", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs", "Qualitative & Thematic Analysis"], "new_or_notable_techniques": "Human-in-the-loop BERTopic workflow (transformer embeddings + UMAP dimensionality reduction + clustering) for open-ended survey coding", "is_novel_method": true, "open_science_practices": "Open Access; Reproducible Tutorial", "summary": "Provides a step-by-step tutorial on applying BERTopic as an assistive, human-in-the-loop transformer topic modeling workflow for analyzing unstructured open-ended behavioral survey data.", "doi_url": "https://doi.org/10.3758/s13428-026-03258-9", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43149909/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43149815", "publication_date": "2026-12-07", "publication_year": 2026, "title": "Using online panels to collect self-reported and device-based sleep duration data: Examining sources of variation in a data donation study.", "authors": "Lipman SA, Pogliano A, Beeres D et al.", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Ecological Momentary Assessment (EMA) / Experience Sampling", "statistical_methods": ["Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Wearable activity-tracker data donation experiment via online panel (Prolific, 3-wave, N=883 UK adults) quantifying selection & attrition bias", "is_novel_method": true, "open_science_practices": "Data Donation Protocol", "summary": "Evaluates feasibility, selection bias, and attrition in a three-wave Prolific data-donation survey experiment (N=883 UK respondents) comparing self-reported vs. wearable-donated sleep duration.", "doi_url": "https://doi.org/10.3758/s13428-026-03239-y", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43149815/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43136250", "publication_date": "2026-12-04", "publication_year": 2026, "title": "Statistical Distinguishability of Psychopathology Symptom Network and Common Factor Models in Longitudinal Data.", "authors": "Lintula SJ, Tammilehto J, Saarni SE et al.", "journal": "Psychometrika", "subfield": "Methodology & Quantitative", "research_design": "Methodological Tutorial / Statistical Framework", "statistical_methods": ["Network Psychometrics & Dynamic Systems", "Structural Equation Modeling (SEM) & Latent Variables"], "new_or_notable_techniques": "Formal mathematical necessary & sufficient conditions for covariance/distributional distinguishability of longitudinal VAR symptom networks vs. common factor models", "is_novel_method": true, "open_science_practices": "Formal Psychometric Derivation", "summary": "Derives necessary and sufficient statistical conditions under which longitudinal vector autoregressive (VAR) psychopathology symptom networks and longitudinal common factor models are distinguishable.", "doi_url": "https://doi.org/10.1017/psy.2026.10158", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43136250/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43133020", "publication_date": "2026-12-03", "publication_year": 2026, "title": "How to design an experience sampling method (ESM) study with ESMira: A cookbook.", "authors": "Stieger S, Lewetz D, Volsa S et al.", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Ecological Momentary Assessment (EMA) / Experience Sampling", "statistical_methods": ["Multilevel / Linear & Generalized Mixed-Effects Models"], "new_or_notable_techniques": "ESMira open-source decentralized ESM platform + Merlin scripting language cookbook for Android/iOS longitudinal sampling", "is_novel_method": true, "open_science_practices": "Open Access; Open-Source ESM Platform", "summary": "Provides a step-by-step cookbook for designing and deploying decentralized smartphone experience sampling studies on self-hosted servers using the open-source ESMira ecosystem and Merlin scripting.", "doi_url": "https://doi.org/10.3758/s13428-026-03254-z", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43133020/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43127160", "publication_date": "2026-12-02", "publication_year": 2026, "title": "Modeling digit span test performance in cancer patients: Deficits in working memory capacity.", "authors": "Potthoff RD, Schagen SB, Agelink van Rentergem JA", "journal": "Behavior Research Methods", "subfield": "Clinical & Cognitive", "research_design": "Observational / Cross-Sectional Survey", "statistical_methods": ["Bayesian Inference & Hierarchical Modeling", "Computational & Cognitive Process Modeling"], "new_or_notable_techniques": "Digital digit-span cognitive process modeling with Bayesian evidence quantification (N=390 clinical vs. control)", "is_novel_method": false, "open_science_practices": "Bayesian Evidence Reporting", "summary": "Applies digital digit span assessment and Bayesian/cognitive modeling across 260 metastatic breast cancer patients and 130 controls to isolate working memory capacity deficits beyond aggregate span scores.", "doi_url": "https://doi.org/10.3758/s13428-026-03246-z", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43127160/", "added_week": "2026-W53", "added_date": "2026-12-30"}, {"study_id": "PMID:43127100", "publication_date": "2026-12-02", "publication_year": 2026, "title": "A webcam-based tool for eye blink detection.", "authors": "Hershman R, Bar-Anan Y, Abu Jaber H et al.", "journal": "Behavior Research Methods", "subfield": "Methodology & Quantitative", "research_design": "Neuroimaging / Psychophysiology & Computational Modeling", "statistical_methods": ["Machine Learning, Deep Learning & NLP / LLMs", "Classical NHST / GLM / ANOVA & Equivalence Testing"], "new_or_notable_techniques": "Lightweight FaceMesh & MediaPipe webcam blink-detection platform validated against laboratory eye-trackers across 4 experiments", "is_novel_method": true, "open_science_practices": "Open Access; Accessible Online Psychophysiology Tool", "summary": "Validates a browser/webcam eye-blink dynamics tool powered by FaceMesh and MediaPipe across four experiments, matching dedicated laboratory eye-trackers for online attentional research.", "doi_url": "https://doi.org/10.3758/s13428-026-03247-y", "source_url": "https://pubmed.ncbi.nlm.nih.gov/43127100/", "added_week": "2026-W53", "added_date": "2026-12-30"}];
+
+    const TAXONOMY_DATA = {"designs": [{"name": "Randomized Experimental / RCT", "era": "1950s\u20131960s", "tools": "PsychoPy, jsPsych, Qualtrics, Gorilla, OpenSesame"}, {"name": "Longitudinal / Panel Cohort", "era": "1970s\u20131980s", "tools": "REDCap, lavaan, Mplus, lme4"}, {"name": "Ecological Momentary Assessment (EMA) / Experience Sampling", "era": "2000s\u20132010s", "tools": "m-Path, Ethica, MetricWire, Wearables, dynamic SEM (DSEM)"}, {"name": "Meta-Analysis / Systematic Review", "era": "1970s\u20131980s", "tools": "metafor (R), robumeta, PRISMA, Covidence, metaSEM"}, {"name": "Registered Report / Large-Scale Replication", "era": "2010s", "tools": "OSF, AsPredicted, Psychological Science Accelerator (PSA)"}, {"name": "Monte Carlo Simulation / Methodological Evaluation", "era": "1980s\u20131990s", "tools": "R (SimDesign, simr), Python, Stan, Julia"}, {"name": "Psychometric / Measurement Validation", "era": "1960s\u20131970s", "tools": "lavaan, psych (R), mirt, Mplus, JASP"}, {"name": "Observational / Cross-Sectional Survey", "era": "1950s\u20131960s", "tools": "Qualtrics, Prolific, UK Biobank, ABCD Study"}, {"name": "Neuroimaging / Psychophysiology & Computational Modeling", "era": "1990s\u20132000s", "tools": "fMRIPrep, MNE-Python, SPM, FSL, HDDM, Stan"}, {"name": "Qualitative / Mixed-Methods", "era": "1980s\u20131990s", "tools": "NVivo, ATLAS.ti, MAXQDA, Dedoose"}, {"name": "Methodological Tutorial / Statistical Framework", "era": "1990s\u20132000s", "tools": "R packages, Python packages, Shiny apps, JASP"}], "stats": [{"name": "Bayesian Inference & Hierarchical Modeling", "era": "2000s\u20132010s", "tools": "Stan, brms, JASP, BayesFactor, PyMC, JAGS"}, {"name": "Structural Equation Modeling (SEM) & Latent Variables", "era": "1970s\u20131980s", "tools": "lavaan, Mplus, OpenMx, blavaan"}, {"name": "Multilevel / Linear & Generalized Mixed-Effects Models", "era": "1990s\u20132000s", "tools": "lme4, glmmTMB, nlme, brms, statsmodels"}, {"name": "Network Psychometrics & Dynamic Systems", "era": "2010s", "tools": "qgraph, bootnet, psychonetrics, mlVAR, EGAnet"}, {"name": "Machine Learning, Deep Learning & NLP / LLMs", "era": "2010s\u20132020s", "tools": "scikit-learn, tidymodels, PyTorch, Hugging Face, SHAP"}, {"name": "Causal Inference (DAGs, Propensity Scores, IV, DiD)", "era": "2010s\u20132020s", "tools": "dagitty, MatchIt, DoubleML, EconML, causalforest"}, {"name": "Item Response Theory (IRT) & Computerized Adaptive Testing", "era": "1980s\u20131990s", "tools": "mirt, ltm, catR, flexMIRT"}, {"name": "Computational & Cognitive Process Modeling", "era": "2000s\u20132010s", "tools": "Stan, HDDM, PyMC, MATLAB, Julia"}, {"name": "Advanced Meta-Analytic & Publication Bias Methods", "era": "2000s\u20132010s", "tools": "metafor, clubSandwich, RoBMA, weightr"}, {"name": "Multiverse Analysis & Specification Curve", "era": "2010s\u20132020s", "tools": "specr, multiverse (R), Boba"}, {"name": "Classical NHST / GLM / ANOVA & Equivalence Testing", "era": "1950s\u20131960s", "tools": "R stats, TOSTER, SPSS, jamovi, JASP"}, {"name": "Qualitative & Thematic Analysis", "era": "1980s\u20131990s", "tools": "NVivo, MAXQDA, RQDA"}]};
+
+    const WEEKLY_LOGS = [{"run_date": "2026-12-30", "iso_week": "2026-W53", "window_checked": "2026-12-01 to 2026-12-30 (Initial Seed) + 2006-2026 Longitudinal Baseline", "sources_queried": "PubMed (NCBI E-utilities) & Europe PMC (Open Access)", "papers_scanned": 70, "papers_added": 36, "novel_methods_flagged": 27, "highlights": "Initial seed established across 10 flagship psychology & methodology journals plus 2006-2026 empirical PubMed adoption trends. Standout new techniques: DSEMpwr ML surrogate power analysis, Fusion Cascade regression selection, Confounds Protocols (Banki & Simonsohn), RE-EM multilevel ML trees for daily diaries, BERTopic open-ended survey tutorial, ESMira open-source ESM cookbook, Praasper VAD+Whisper speech annotation, Joint IRT+diffusion RT modeling, and longitudinal VAR symptom network vs. common factor distinguishability."}];
+
+    // --- State & Theme Colors ---
+    const SERIES_COLORS = [
+      "var(--chart-1)", "var(--chart-2)", "var(--chart-3)",
+      "var(--chart-4)", "var(--chart-5)", "var(--chart-6)",
+      "var(--primary)", "var(--success)", "var(--warning)"
+    ];
+
+    let activeSeries = new Set(TRENDS_DATA.series.map(s => s.id));
+    let currentMetric = "per10k";
+    let sortKey = "publication_date";
+    let sortAsc = false;
+
+    function escHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // --- Accessible Tabs with hidden="until-found" & beforematch ---
+    const tablist = document.getElementById("main-tablist");
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(t => document.getElementById(t.id.replace("tab-", "panel-")));
+
+    function selectTab(targetTab, focusTab = false) {
+      tabs.forEach((t, i) => {
+        const selected = t === targetTab;
+        t.setAttribute("aria-selected", String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        if (selected) {
+          panels[i].removeAttribute("hidden");
+        } else {
+          panels[i].setAttribute("hidden", "until-found");
+        }
+      });
+      targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (focusTab) targetTab.focus();
+    }
+
+    tabs.forEach((t, idx) => {
+      t.addEventListener("click", () => selectTab(t));
+      t.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          selectTab(next, true);
+        }
+      });
+    });
+
+    panels.forEach((p, idx) => {
+      p.addEventListener("beforematch", () => selectTab(tabs[idx]));
+    });
+
+    // --- KPI & Distribution Bars ---
+    function initKPIs() {
+      document.getElementById("kpi-studies").textContent = STUDIES_DATA.length;
+      document.getElementById("kpi-novel").textContent = STUDIES_DATA.filter(s => s.is_novel_method).length;
+
+      const designCounts = {};
+      const statCounts = {};
+      STUDIES_DATA.forEach(s => {
+        designCounts[s.research_design] = (designCounts[s.research_design] || 0) + 1;
+        s.statistical_methods.forEach(m => { statCounts[m] = (statCounts[m] || 0) + 1; });
+      });
+
+      const renderBars = (containerId, countsObj, colorVar) => {
+        const entries = Object.entries(countsObj).sort((a, b) => b[1] - a[1]);
+        const maxVal = entries[0]?.[1] || 1;
+        document.getElementById(containerId).innerHTML = entries.map(([name, val]) => `
+          <div class="space-y-1">
+            <div class="flex justify-between gap-2">
+              <span class="truncate text-[var(--foreground)]" title="${escHtml(name)}">${escHtml(name)}</span>
+              <span class="font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">${val}</span>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--background)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${(val / maxVal) * 100}%; background:${colorVar};"></div>
+            </div>
+          </div>
+        `).join("");
+      };
+
+      renderBars("design-bars", designCounts, "var(--chart-1)");
+      renderBars("stat-bars", statCounts, "var(--chart-2)");
+    }
+
+    // --- Interactive SVG Trend Chart ---
+    function getSeriesValues(s) {
+      if (currentMetric === "counts") return s.counts;
+      if (currentMetric === "indexed") {
+        // Base at 2010 (index 2) so emerging methods like Network Psychometrics (0 in 2006) have valid base
+        const base = s.per10k[2] > 0 ? s.per10k[2] : (s.per10k.find(v => v > 0) || 1);
+        return s.per10k.map(v => Number((v / base).toFixed(2)));
+      }
+      return s.per10k;
+    }
+
+    function renderTrendChart() {
+      const container = document.getElementById("trend-chart-container");
+      const tooltip = document.getElementById("chart-tooltip");
+      const W = 880, H = 360;
+      const pad = { top: 28, right: 24, bottom: 38, left: 58 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const years = TRENDS_DATA.years;
+      const visible = TRENDS_DATA.series
+        .map((s, idx) => ({ ...s, color: SERIES_COLORS[idx % SERIES_COLORS.length], vals: getSeriesValues(s) }))
+        .filter(s => activeSeries.has(s.id));
+
+      let maxY = 10;
+      visible.forEach(s => s.vals.forEach(v => { if (v > maxY) maxY = v; }));
+      maxY = maxY * 1.12;
+
+      const xPos = i => pad.left + (i / (years.length - 1)) * plotW;
+      const yPos = v => pad.top + plotH - (v / maxY) * plotH;
+
+      // Grid lines
+      const ticks = 5;
+      let gridSvg = "";
+      for (let t = 0; t <= ticks; t++) {
+        const val = (maxY / ticks) * t;
+        const y = yPos(val);
+        const label = currentMetric === "indexed" ? `${val.toFixed(0)}×` : Math.round(val).toLocaleString();
+        gridSvg += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--card-border)" stroke-dasharray="3 3" />`;
+        gridSvg += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${label}</text>`;
+      }
+
+      // Era shaded bands
+      const era1X = xPos(3); // 2012
+      const era2X = xPos(5); // 2016
+      const era3X = xPos(8.5); // ~2023
+      const bandsSvg = `
+        <rect x="${era1X}" y="${pad.top}" width="${era2X - era1X}" height="${plotH}" fill="var(--primary)" opacity="0.05" />
+        <text x="${(era1X + era2X) / 2}" y="${pad.top + 14}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Open Science Shift</text>
+        <rect x="${era3X}" y="${pad.top}" width="${xPos(10) - era3X}" height="${plotH}" fill="var(--accent)" opacity="0.07" />
+        <text x="${(era3X + xPos(10)) / 2}" y="${pad.top + 14}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">LLM / ML Era</text>
+      `;
+
+      // X-axis year labels
+      const xAxisSvg = years.map((yr, i) => `
+        <text x="${xPos(i)}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${yr}</text>
+      `).join("");
+
+      // Series lines + points
+      const linesSvg = visible.map(s => {
+        const d = s.vals.map((v, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+        const dots = s.vals.map((v, i) => `
+          <circle cx="${xPos(i).toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="var(--card)" stroke-width="1.5" />
+        `).join("");
+        return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />${dots}`;
+      }).join("");
+
+      // Hover hit columns
+      const colW = plotW / (years.length - 1);
+      const hitRects = years.map((yr, i) => {
+        const rx = Math.max(pad.left, xPos(i) - colW / 2);
+        const rw = (i === 0 || i === years.length - 1) ? colW / 2 : colW;
+        return `<rect class="chart-hit" data-idx="${i}" x="${rx}" y="${pad.top}" width="${rw}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
+      }).join("");
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" role="img" aria-label="Line chart of psychology research methods adoption from 2006 to 2026">
+          ${bandsSvg}
+          ${gridSvg}
+          <line id="hover-guide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="4 3" opacity="0" />
+          ${linesSvg}
+          ${xAxisSvg}
+          ${hitRects}
+        </svg>
+      `;
+
+      const guide = container.querySelector("#hover-guide");
+      container.querySelectorAll(".chart-hit").forEach(rect => {
+        rect.addEventListener("mouseenter", (e) => {
+          const i = Number(rect.dataset.idx);
+          const x = xPos(i);
+          guide.setAttribute("x1", x);
+          guide.setAttribute("x2", x);
+          guide.setAttribute("opacity", "0.75");
+
+          const rows = visible
+            .map(s => ({ label: s.label, color: s.color, val: s.vals[i], raw: s.counts[i], p10k: s.per10k[i] }))
+            .sort((a, b) => b.val - a.val);
+
+          const unit = currentMetric === "counts" ? " papers" : (currentMetric === "indexed" ? "× vs 2010" : " / 10k");
+          tooltip.innerHTML = `
+            <div class="font-semibold text-[var(--foreground)] pb-1 mb-1 border-b border-[var(--card-border)] flex justify-between gap-3">
+              <span>${years[i]}</span>
+              <span class="font-normal text-[var(--muted-foreground)]">${TRENDS_DATA.totals[i].toLocaleString()} psych papers</span>
+            </div>
+            <div class="space-y-1">
+              ${rows.map(r => `
+                <div class="flex items-center justify-between gap-2">
+                  <span class="flex items-center gap-1.5 truncate">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${r.color}"></span>
+                    <span class="truncate">${escHtml(r.label)}</span>
+                  </span>
+                  <span class="font-mono tabular-nums font-medium shrink-0">${r.val.toLocaleString()}${unit}</span>
+                </div>
+              `).join("")}
+            </div>
+          `;
+          tooltip.classList.remove("hidden");
+          const pctX = (x / W) * 100;
+          tooltip.style.top = "14px";
+          if (pctX > 55) {
+            tooltip.style.left = "auto";
+            tooltip.style.right = `${Math.max(8, 100 - pctX + 3)}%`;
+          } else {
+            tooltip.style.right = "auto";
+            tooltip.style.left = `${Math.min(72, pctX + 3)}%`;
+          }
+        });
+      });
+
+      container.addEventListener("mouseleave", () => {
+        guide.setAttribute("opacity", "0");
+        tooltip.classList.add("hidden");
+      });
+    }
+
+    function renderLegend() {
+      const legend = document.getElementById("trend-legend");
+      legend.innerHTML = TRENDS_DATA.series.map((s, idx) => {
+        const on = activeSeries.has(s.id);
+        const col = SERIES_COLORS[idx % SERIES_COLORS.length];
+        return `
+          <button type="button" data-series="${s.id}"
+                  class="legend-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border transition-opacity ${on ? "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] opacity-100" : "border-[var(--card-border)] bg-transparent text-[var(--muted-foreground)] opacity-50"}">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${col}"></span>
+            <span>${escHtml(s.label)}</span>
+          </button>
+        `;
+      }).join("");
+
+      legend.querySelectorAll(".legend-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.series;
+          if (activeSeries.has(id) && activeSeries.size > 1) activeSeries.delete(id);
+          else activeSeries.add(id);
+          renderLegend();
+          renderTrendChart();
+        });
+      });
+    }
+
+    document.getElementById("metric-select").addEventListener("change", (e) => {
+      currentMetric = e.target.value;
+      renderTrendChart();
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        if (p === "emerging") activeSeries = new Set(["ml_nlp_llm", "network_psych", "causal_inf", "prereg_open", "ema_esm"]);
+        else if (p === "core") activeSeries = new Set(["sem", "mixed_effects", "bayesian", "meta_analysis"]);
+        else activeSeries = new Set(TRENDS_DATA.series.map(s => s.id));
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("border-[var(--primary)]", "font-medium"));
+        btn.classList.add("border-[var(--primary)]", "font-medium");
+        renderLegend();
+        renderTrendChart();
+      });
+    });
+
+    // --- Visual Timeline Feed ---
+    function initTimelineFilters() {
+      const designs = [...new Set(STUDIES_DATA.map(s => s.research_design))].sort();
+      const stats = [...new Set(STUDIES_DATA.flatMap(s => s.statistical_methods))].sort();
+      const journals = [...new Set(STUDIES_DATA.map(s => s.journal))].sort();
+
+      const fill = (id, vals) => {
+        const sel = document.getElementById(id);
+        vals.forEach(v => {
+          const opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = v;
+          sel.appendChild(opt);
+        });
+      };
+      fill("tl-design", designs);
+      fill("tl-stat", stats);
+      fill("tl-journal", journals);
+
+      ["tl-search", "tl-novel-only", "tl-design", "tl-stat", "tl-journal"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderTimeline);
+        document.getElementById(id).addEventListener("change", renderTimeline);
+      });
+
+      document.getElementById("tl-filters-toggle").addEventListener("click", () => {
+        document.getElementById("tl-secondary-filters").classList.toggle("hidden");
+      });
+    }
+
+    function renderTimeline() {
+      const q = document.getElementById("tl-search").value.trim().toLowerCase();
+      const novelOnly = document.getElementById("tl-novel-only").checked;
+      const design = document.getElementById("tl-design").value;
+      const stat = document.getElementById("tl-stat").value;
+      const journal = document.getElementById("tl-journal").value;
+
+      const filtered = STUDIES_DATA.filter(s => {
+        if (novelOnly && !s.is_novel_method) return false;
+        if (design && s.research_design !== design) return false;
+        if (stat && !s.statistical_methods.includes(stat)) return false;
+        if (journal && s.journal !== journal) return false;
+        if (q) {
+          const hay = [s.title, s.authors, s.journal, s.subfield, s.research_design, s.new_or_notable_techniques, s.summary, ...s.statistical_methods].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("tl-count").textContent = `Showing ${filtered.length} of ${STUDIES_DATA.length} tracked studies (${filtered.filter(s => s.is_novel_method).length} featuring novel methods/tools)`;
+
+      const feed = document.getElementById("timeline-feed");
+      if (!filtered.length) {
+        feed.innerHTML = `<div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-6 text-center text-xs text-[var(--muted-foreground)]">No studies match the current filters.</div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(s => `
+        <article class="relative rounded-lg bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+          <span class="timeline-dot" style="background:${s.is_novel_method ? "var(--primary)" : "var(--muted-foreground)"};"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <time class="font-mono tabular-nums font-semibold text-[var(--foreground)]">${escHtml(s.publication_date)}</time>
+              <span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] font-medium">${escHtml(s.journal)}</span>
+              <span class="text-[var(--muted-foreground)]">${escHtml(s.subfield)}</span>
+            </div>
+            ${s.is_novel_method ? `<span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">New Method / Technique</span>` : `<span class="px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">Empirical / Replication</span>`}
+          </div>
+
+          <h3 class="text-sm font-semibold leading-snug">
+            <a href="${escHtml(s.doi_url || s.source_url)}" target="_blank" rel="noopener" class="text-[var(--foreground)] hover:text-[var(--link)] hover:underline">
+              ${escHtml(s.title)}
+            </a>
+          </h3>
+          <div class="text-xs text-[var(--muted-foreground)]">${escHtml(s.authors)} · <a href="${escHtml(s.source_url)}" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">${escHtml(s.study_id)}</a></div>
+
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-medium">Design: ${escHtml(s.research_design)}</span>
+            ${s.statistical_methods.map(m => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${escHtml(m)}</span>`).join("")}
+          </div>
+
+          ${s.new_or_notable_techniques ? `
+            <div class="p-2.5 rounded-md bg-[var(--background)] border-l-2 border-[var(--primary)] text-xs">
+              <span class="font-semibold text-[var(--foreground)]">Key Technique / Innovation: </span>
+              <span class="text-[var(--foreground)]">${escHtml(s.new_or_notable_techniques)}</span>
+            </div>
+          ` : ""}
+
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escHtml(s.summary)}</p>
+        </article>
+      `).join("");
+    }
+
+    // --- Sortable Responsive Data Table ---
+    function renderTable() {
+      const q = document.getElementById("tbl-search").value.trim().toLowerCase();
+      let rows = STUDIES_DATA.filter(s => {
+        if (!q) return true;
+        return [s.title, s.authors, s.journal, s.subfield, s.research_design, s.new_or_notable_techniques, ...s.statistical_methods].join(" ").toLowerCase().includes(q);
+      });
+
+      rows.sort((a, b) => {
+        const av = String(a[sortKey] || "");
+        const bv = String(b[sortKey] || "");
+        return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+      });
+
+      document.getElementById("tbl-meta").textContent = `${rows.length} rows`;
+      document.getElementById("db-table-body").innerHTML = rows.map(s => `
+        <tr>
+          <th scope="row" class="font-normal">
+            <div class="font-mono text-xs text-[var(--muted-foreground)]">${escHtml(s.publication_date)}</div>
+            <div class="font-medium text-[var(--foreground)] mt-0.5">${escHtml(s.title)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escHtml(s.authors)}</div>
+          </th>
+          <td>
+            <div class="font-medium">${escHtml(s.journal)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${escHtml(s.subfield)}</div>
+          </td>
+          <td>${escHtml(s.research_design)}</td>
+          <td>${escHtml(s.statistical_methods.join("; "))}</td>
+          <td>
+            ${s.is_novel_method ? `<span class="inline-block px-1.5 py-0.5 mb-1 rounded text-xs bg-[var(--primary)] text-[var(--primary-foreground)]">Novel</span><br/>` : ""}
+            ${escHtml(s.new_or_notable_techniques)}
+          </td>
+          <td class="whitespace-nowrap">
+            <a href="${escHtml(s.doi_url)}" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">DOI</a>
+            ·
+            <a href="${escHtml(s.source_url)}" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">PubMed</a>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("tbl-search").addEventListener("input", renderTable);
+    document.querySelectorAll(".db-table thead th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.sort;
+        if (sortKey === k) sortAsc = !sortAsc;
+        else { sortKey = k; sortAsc = k !== "publication_date"; }
+        renderTable();
+      });
+    });
+
+    document.getElementById("download-csv-btn").addEventListener("click", () => {
+      const cols = ["study_id","publication_date","title","authors","journal","subfield","research_design","statistical_methods","is_novel_method","new_or_notable_techniques","open_science_practices","summary","doi_url","source_url"];
+      const escCsv = v => `"${String(Array.isArray(v) ? v.join("; ") : (v ?? "")).replace(/"/g, '""')}"`;
+      const csv = [cols.join(","), ...STUDIES_DATA.map(s => cols.map(c => escCsv(s[c])).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "psychology_research_methods_studies.csv";
+      a.click();
+    });
+
+    // --- Taxonomy & Weekly Logs ---
+    function renderTaxonomyAndLogs() {
+      const dCounts = {};
+      const sCounts = {};
+      STUDIES_DATA.forEach(s => {
+        dCounts[s.research_design] = (dCounts[s.research_design] || 0) + 1;
+        s.statistical_methods.forEach(m => { sCounts[m] = (sCounts[m] || 0) + 1; });
+      });
+
+      const renderTax = (elId, list, counts) => {
+        document.getElementById(elId).innerHTML = list.map(item => `
+          <div class="p-2.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-medium text-[var(--foreground)]">${escHtml(item.name)}</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Era: ${escHtml(item.era)} · Tools: ${escHtml(item.tools)}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono tabular-nums shrink-0">${counts[item.name] || 0}</span>
+          </div>
+        `).join("");
+      };
+
+      renderTax("tax-designs", TAXONOMY_DATA.designs, dCounts);
+      renderTax("tax-stats", TAXONOMY_DATA.stats, sCounts);
+
+      document.getElementById("weekly-logs-list").innerHTML = WEEKLY_LOGS.map(lg => `
+        <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold text-[var(--foreground)]">${escHtml(lg.iso_week)} · ${escHtml(lg.run_date)}</span>
+            <span class="text-[var(--muted-foreground)]">${lg.papers_scanned} scanned → ${lg.papers_added} added (${lg.novel_methods_flagged} novel)</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">Window: ${escHtml(lg.window_checked)}</div>
+          <p class="text-[var(--foreground)] pt-1">${escHtml(lg.highlights)}</p>
+        </div>
+      `).join("");
+    }
+
+    // Boot
+    initKPIs();
+    renderLegend();
+    renderTrendChart();
+    initTimelineFilters();
+    renderTimeline();
+    renderTable();
+    renderTaxonomyAndLogs();
+    window.addEventListener("themechange", renderTrendChart);
+  </script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+{
+  "source": "PubMed (NCBI E-utilities via pubmed_api.py)",
+  "generated_at": "2026-12-30",
+  "years": [
+    2006,
+    2008,
+    2010,
+    2012,
+    2014,
+    2016,
+    2018,
+    2020,
+    2022,
+    2024,
+    2026
+  ],
+  "total_psychology_by_year": {
+    "2006": 8384,
+    "2008": 9742,
+    "2010": 10738,
+    "2012": 12929,
+    "2014": 15477,
+    "2016": 17286,
+    "2018": 19971,
+    "2020": 27171,
+    "2022": 35622,
+    "2024": 33098,
+    "2026": 49323
+  },
+  "series": [
+    {
+      "id": "bayesian",
+      "label": "Bayesian Inference",
+      "query": "(\"bayesian\"[tiab] OR \"bayes factor\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 8,
+          "total_psychology": 8384,
+          "per_10k": 9.54
+        },
+        {
+          "year": 2008,
+          "count": 16,
+          "total_psychology": 9742,
+          "per_10k": 16.42
+        },
+        {
+          "year": 2010,
+          "count": 21,
+          "total_psychology": 10738,
+          "per_10k": 19.56
+        },
+        {
+          "year": 2012,
+          "count": 54,
+          "total_psychology": 12929,
+          "per_10k": 41.77
+        },
+        {
+          "year": 2014,
+          "count": 63,
+          "total_psychology": 15477,
+          "per_10k": 40.71
+        },
+        {
+          "year": 2016,
+          "count": 81,
+          "total_psychology": 17286,
+          "per_10k": 46.86
+        },
+        {
+          "year": 2018,
+          "count": 129,
+          "total_psychology": 19971,
+          "per_10k": 64.59
+        },
+        {
+          "year": 2020,
+          "count": 170,
+          "total_psychology": 27171,
+          "per_10k": 62.57
+        },
+        {
+          "year": 2022,
+          "count": 240,
+          "total_psychology": 35622,
+          "per_10k": 67.37
+        },
+        {
+          "year": 2024,
+          "count": 236,
+          "total_psychology": 33098,
+          "per_10k": 71.3
+        },
+        {
+          "year": 2026,
+          "count": 430,
+          "total_psychology": 49323,
+          "per_10k": 87.18
+        }
+      ]
+    },
+    {
+      "id": "sem",
+      "label": "Structural Equation Modeling (SEM)",
+      "query": "(\"structural equation\"[tiab] OR \"confirmatory factor analysis\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 100,
+          "total_psychology": 8384,
+          "per_10k": 119.27
+        },
+        {
+          "year": 2008,
+          "count": 151,
+          "total_psychology": 9742,
+          "per_10k": 155.0
+        },
+        {
+          "year": 2010,
+          "count": 170,
+          "total_psychology": 10738,
+          "per_10k": 158.32
+        },
+        {
+          "year": 2012,
+          "count": 235,
+          "total_psychology": 12929,
+          "per_10k": 181.76
+        },
+        {
+          "year": 2014,
+          "count": 330,
+          "total_psychology": 15477,
+          "per_10k": 213.22
+        },
+        {
+          "year": 2016,
+          "count": 427,
+          "total_psychology": 17286,
+          "per_10k": 247.02
+        },
+        {
+          "year": 2018,
+          "count": 551,
+          "total_psychology": 19971,
+          "per_10k": 275.9
+        },
+        {
+          "year": 2020,
+          "count": 756,
+          "total_psychology": 27171,
+          "per_10k": 278.24
+        },
+        {
+          "year": 2022,
+          "count": 1347,
+          "total_psychology": 35622,
+          "per_10k": 378.14
+        },
+        {
+          "year": 2024,
+          "count": 1239,
+          "total_psychology": 33098,
+          "per_10k": 374.34
+        },
+        {
+          "year": 2026,
+          "count": 3288,
+          "total_psychology": 49323,
+          "per_10k": 666.63
+        }
+      ]
+    },
+    {
+      "id": "mixed_effects",
+      "label": "Multilevel / Mixed-Effects Models",
+      "query": "(\"mixed-effects\"[tiab] OR \"linear mixed\"[tiab] OR \"multilevel model*\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 24,
+          "total_psychology": 8384,
+          "per_10k": 28.63
+        },
+        {
+          "year": 2008,
+          "count": 40,
+          "total_psychology": 9742,
+          "per_10k": 41.06
+        },
+        {
+          "year": 2010,
+          "count": 50,
+          "total_psychology": 10738,
+          "per_10k": 46.56
+        },
+        {
+          "year": 2012,
+          "count": 87,
+          "total_psychology": 12929,
+          "per_10k": 67.29
+        },
+        {
+          "year": 2014,
+          "count": 129,
+          "total_psychology": 15477,
+          "per_10k": 83.35
+        },
+        {
+          "year": 2016,
+          "count": 171,
+          "total_psychology": 17286,
+          "per_10k": 98.92
+        },
+        {
+          "year": 2018,
+          "count": 236,
+          "total_psychology": 19971,
+          "per_10k": 118.17
+        },
+        {
+          "year": 2020,
+          "count": 348,
+          "total_psychology": 27171,
+          "per_10k": 128.08
+        },
+        {
+          "year": 2022,
+          "count": 457,
+          "total_psychology": 35622,
+          "per_10k": 128.29
+        },
+        {
+          "year": 2024,
+          "count": 498,
+          "total_psychology": 33098,
+          "per_10k": 150.46
+        },
+        {
+          "year": 2026,
+          "count": 1103,
+          "total_psychology": 49323,
+          "per_10k": 223.63
+        }
+      ]
+    },
+    {
+      "id": "ml_nlp_llm",
+      "label": "Machine Learning & NLP/LLMs",
+      "query": "(\"machine learning\"[tiab] OR \"deep learning\"[tiab] OR \"large language model*\"[tiab] OR \"natural language processing\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 4,
+          "total_psychology": 8384,
+          "per_10k": 4.77
+        },
+        {
+          "year": 2008,
+          "count": 2,
+          "total_psychology": 9742,
+          "per_10k": 2.05
+        },
+        {
+          "year": 2010,
+          "count": 2,
+          "total_psychology": 10738,
+          "per_10k": 1.86
+        },
+        {
+          "year": 2012,
+          "count": 7,
+          "total_psychology": 12929,
+          "per_10k": 5.41
+        },
+        {
+          "year": 2014,
+          "count": 21,
+          "total_psychology": 15477,
+          "per_10k": 13.57
+        },
+        {
+          "year": 2016,
+          "count": 41,
+          "total_psychology": 17286,
+          "per_10k": 23.72
+        },
+        {
+          "year": 2018,
+          "count": 89,
+          "total_psychology": 19971,
+          "per_10k": 44.56
+        },
+        {
+          "year": 2020,
+          "count": 221,
+          "total_psychology": 27171,
+          "per_10k": 81.34
+        },
+        {
+          "year": 2022,
+          "count": 509,
+          "total_psychology": 35622,
+          "per_10k": 142.89
+        },
+        {
+          "year": 2024,
+          "count": 611,
+          "total_psychology": 33098,
+          "per_10k": 184.6
+        },
+        {
+          "year": 2026,
+          "count": 1261,
+          "total_psychology": 49323,
+          "per_10k": 255.66
+        }
+      ]
+    },
+    {
+      "id": "network_psych",
+      "label": "Network Psychometrics",
+      "query": "(\"network analysis\"[tiab] OR \"network psychometrics\"[tiab] OR \"gaussian graphical\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 0,
+          "total_psychology": 8384,
+          "per_10k": 0.0
+        },
+        {
+          "year": 2008,
+          "count": 0,
+          "total_psychology": 9742,
+          "per_10k": 0.0
+        },
+        {
+          "year": 2010,
+          "count": 2,
+          "total_psychology": 10738,
+          "per_10k": 1.86
+        },
+        {
+          "year": 2012,
+          "count": 5,
+          "total_psychology": 12929,
+          "per_10k": 3.87
+        },
+        {
+          "year": 2014,
+          "count": 17,
+          "total_psychology": 15477,
+          "per_10k": 10.98
+        },
+        {
+          "year": 2016,
+          "count": 22,
+          "total_psychology": 17286,
+          "per_10k": 12.73
+        },
+        {
+          "year": 2018,
+          "count": 46,
+          "total_psychology": 19971,
+          "per_10k": 23.03
+        },
+        {
+          "year": 2020,
+          "count": 93,
+          "total_psychology": 27171,
+          "per_10k": 34.23
+        },
+        {
+          "year": 2022,
+          "count": 194,
+          "total_psychology": 35622,
+          "per_10k": 54.46
+        },
+        {
+          "year": 2024,
+          "count": 277,
+          "total_psychology": 33098,
+          "per_10k": 83.69
+        },
+        {
+          "year": 2026,
+          "count": 698,
+          "total_psychology": 49323,
+          "per_10k": 141.52
+        }
+      ]
+    },
+    {
+      "id": "causal_inf",
+      "label": "Causal Inference (DAGs/PS/IV)",
+      "query": "(\"causal inference\"[tiab] OR \"propensity score\"[tiab] OR \"directed acyclic graph*\"[tiab] OR \"mendelian randomization\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 1,
+          "total_psychology": 8384,
+          "per_10k": 1.19
+        },
+        {
+          "year": 2008,
+          "count": 7,
+          "total_psychology": 9742,
+          "per_10k": 7.19
+        },
+        {
+          "year": 2010,
+          "count": 13,
+          "total_psychology": 10738,
+          "per_10k": 12.11
+        },
+        {
+          "year": 2012,
+          "count": 15,
+          "total_psychology": 12929,
+          "per_10k": 11.6
+        },
+        {
+          "year": 2014,
+          "count": 20,
+          "total_psychology": 15477,
+          "per_10k": 12.92
+        },
+        {
+          "year": 2016,
+          "count": 31,
+          "total_psychology": 17286,
+          "per_10k": 17.93
+        },
+        {
+          "year": 2018,
+          "count": 42,
+          "total_psychology": 19971,
+          "per_10k": 21.03
+        },
+        {
+          "year": 2020,
+          "count": 78,
+          "total_psychology": 27171,
+          "per_10k": 28.71
+        },
+        {
+          "year": 2022,
+          "count": 87,
+          "total_psychology": 35622,
+          "per_10k": 24.42
+        },
+        {
+          "year": 2024,
+          "count": 209,
+          "total_psychology": 33098,
+          "per_10k": 63.15
+        },
+        {
+          "year": 2026,
+          "count": 553,
+          "total_psychology": 49323,
+          "per_10k": 112.12
+        }
+      ]
+    },
+    {
+      "id": "ema_esm",
+      "label": "EMA / Experience Sampling",
+      "query": "(\"ecological momentary assessment\"[tiab] OR \"experience sampling\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 3,
+          "total_psychology": 8384,
+          "per_10k": 3.58
+        },
+        {
+          "year": 2008,
+          "count": 14,
+          "total_psychology": 9742,
+          "per_10k": 14.37
+        },
+        {
+          "year": 2010,
+          "count": 12,
+          "total_psychology": 10738,
+          "per_10k": 11.18
+        },
+        {
+          "year": 2012,
+          "count": 23,
+          "total_psychology": 12929,
+          "per_10k": 17.79
+        },
+        {
+          "year": 2014,
+          "count": 21,
+          "total_psychology": 15477,
+          "per_10k": 13.57
+        },
+        {
+          "year": 2016,
+          "count": 51,
+          "total_psychology": 17286,
+          "per_10k": 29.5
+        },
+        {
+          "year": 2018,
+          "count": 72,
+          "total_psychology": 19971,
+          "per_10k": 36.05
+        },
+        {
+          "year": 2020,
+          "count": 132,
+          "total_psychology": 27171,
+          "per_10k": 48.58
+        },
+        {
+          "year": 2022,
+          "count": 143,
+          "total_psychology": 35622,
+          "per_10k": 40.14
+        },
+        {
+          "year": 2024,
+          "count": 185,
+          "total_psychology": 33098,
+          "per_10k": 55.89
+        },
+        {
+          "year": 2026,
+          "count": 268,
+          "total_psychology": 49323,
+          "per_10k": 54.34
+        }
+      ]
+    },
+    {
+      "id": "prereg_open",
+      "label": "Preregistration & Registered Reports",
+      "query": "(\"preregistered\"[tiab] OR \"pre-registered\"[tiab] OR \"registered report*\"[tiab] OR \"preregistration\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 3,
+          "total_psychology": 8384,
+          "per_10k": 3.58
+        },
+        {
+          "year": 2008,
+          "count": 5,
+          "total_psychology": 9742,
+          "per_10k": 5.13
+        },
+        {
+          "year": 2010,
+          "count": 2,
+          "total_psychology": 10738,
+          "per_10k": 1.86
+        },
+        {
+          "year": 2012,
+          "count": 3,
+          "total_psychology": 12929,
+          "per_10k": 2.32
+        },
+        {
+          "year": 2014,
+          "count": 7,
+          "total_psychology": 15477,
+          "per_10k": 4.52
+        },
+        {
+          "year": 2016,
+          "count": 17,
+          "total_psychology": 17286,
+          "per_10k": 9.83
+        },
+        {
+          "year": 2018,
+          "count": 105,
+          "total_psychology": 19971,
+          "per_10k": 52.58
+        },
+        {
+          "year": 2020,
+          "count": 253,
+          "total_psychology": 27171,
+          "per_10k": 93.11
+        },
+        {
+          "year": 2022,
+          "count": 391,
+          "total_psychology": 35622,
+          "per_10k": 109.76
+        },
+        {
+          "year": 2024,
+          "count": 422,
+          "total_psychology": 33098,
+          "per_10k": 127.5
+        },
+        {
+          "year": 2026,
+          "count": 558,
+          "total_psychology": 49323,
+          "per_10k": 113.13
+        }
+      ]
+    },
+    {
+      "id": "meta_analysis",
+      "label": "Meta-Analysis & Systematic Review",
+      "query": "(\"meta-analysis\"[tiab] OR \"systematic review\"[tiab])",
+      "points": [
+        {
+          "year": 2006,
+          "count": 142,
+          "total_psychology": 8384,
+          "per_10k": 169.37
+        },
+        {
+          "year": 2008,
+          "count": 209,
+          "total_psychology": 9742,
+          "per_10k": 214.54
+        },
+        {
+          "year": 2010,
+          "count": 266,
+          "total_psychology": 10738,
+          "per_10k": 247.72
+        },
+        {
+          "year": 2012,
+          "count": 405,
+          "total_psychology": 12929,
+          "per_10k": 313.25
+        },
+        {
+          "year": 2014,
+          "count": 642,
+          "total_psychology": 15477,
+          "per_10k": 414.81
+        },
+        {
+          "year": 2016,
+          "count": 835,
+          "total_psychology": 17286,
+          "per_10k": 483.05
+        },
+        {
+          "year": 2018,
+          "count": 1145,
+          "total_psychology": 19971,
+          "per_10k": 573.33
+        },
+        {
+          "year": 2020,
+          "count": 1613,
+          "total_psychology": 27171,
+          "per_10k": 593.65
+        },
+        {
+          "year": 2022,
+          "count": 2241,
+          "total_psychology": 35622,
+          "per_10k": 629.11
+        },
+        {
+          "year": 2024,
+          "count": 2407,
+          "total_psychology": 33098,
+          "per_10k": 727.23
+        },
+        {
+          "year": 2026,
+          "count": 3593,
+          "total_psychology": 49323,
+          "per_10k": 728.46
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-30",
+  "research_designs": [
+    {
+      "id": "rct_experimental",
+      "name": "Randomized Experimental / RCT",
+      "category": "Research Design",
+      "emergence_era": "1950s–1960s",
+      "description": "Random assignment of participants to experimental/intervention and control conditions to establish causal effects.",
+      "common_tools": "PsychoPy, jsPsych, Qualtrics, Gorilla, OpenSesame",
+      "keywords": ["randomized controlled trial", "randomised controlled trial", "randomized experiment", "between-subjects", "within-subjects", "factorial design", "experimental manipulation", "placebo-controlled"]
+    },
+    {
+      "id": "longitudinal_panel",
+      "name": "Longitudinal / Panel Cohort",
+      "category": "Research Design",
+      "emergence_era": "1970s–1980s",
+      "description": "Repeated measurement of the same cohort across months or years to study developmental trajectories and temporal precedence.",
+      "common_tools": "REDCap, lavaan, Mplus, lme4",
+      "keywords": ["longitudinal", "cohort study", "panel data", "follow-up", "developmental trajectory", "prospective study", "cross-lagged"]
+    },
+    {
+      "id": "ema_intensive_longitudinal",
+      "name": "Ecological Momentary Assessment (EMA) / Experience Sampling",
+      "category": "Research Design",
+      "emergence_era": "2000s–2010s",
+      "description": "High-frequency repeated sampling of affect, behavior, and context in daily life via smartphones, wearables, or digital phenotyping.",
+      "common_tools": "m-Path, Ethica, MetricWire, Wearables, dynamic SEM (DSEM)",
+      "keywords": ["ecological momentary assessment", "experience sampling", "daily diary", "ambulatory assessment", "intensive longitudinal", "digital phenotyping", "passive sensing"]
+    },
+    {
+      "id": "meta_analysis_systematic",
+      "name": "Meta-Analysis / Systematic Review",
+      "category": "Research Design",
+      "emergence_era": "1970s–1980s",
+      "description": "Quantitative synthesis of effect sizes across independent studies, including three-level/multilevel meta-analysis and living reviews.",
+      "common_tools": "metafor (R), robumeta, PRISMA, Covidence, metaSEM",
+      "keywords": ["meta-analysis", "meta-analytic", "systematic review", "scoping review", "umbrella review", "multilevel meta-analysis", "effect size synthesis"]
+    },
+    {
+      "id": "registered_report_replication",
+      "name": "Registered Report / Large-Scale Replication",
+      "category": "Research Design",
+      "emergence_era": "2010s",
+      "description": "In-principle peer review of study protocol prior to data collection, often paired with multi-lab ManyLabs/PSA collaborative replications.",
+      "common_tools": "OSF, AsPredicted, Psychological Science Accelerator (PSA)",
+      "keywords": ["registered report", "preregistered", "pre-registered", "manylabs", "replication study", "multi-lab", "adversarial collaboration"]
+    },
+    {
+      "id": "simulation_monte_carlo",
+      "name": "Monte Carlo Simulation / Methodological Evaluation",
+      "category": "Research Design",
+      "emergence_era": "1980s–1990s",
+      "description": "Computational simulation experiments evaluating estimator bias, power, Type I error, convergence, and robustness under controlled conditions.",
+      "common_tools": "R (SimDesign, simr), Python, Stan, Julia",
+      "keywords": ["monte carlo", "simulation study", "power analysis", "type i error", "estimator performance", "bias and rmse", "benchmarking"]
+    },
+    {
+      "id": "psychometric_validation",
+      "name": "Psychometric / Measurement Validation",
+      "category": "Research Design",
+      "emergence_era": "1960s–1970s",
+      "description": "Development and validation of psychological scales, cognitive tasks, reliability, measurement invariance, and construct validity.",
+      "common_tools": "lavaan, psych (R), mirt, Mplus, JASP",
+      "keywords": ["measurement invariance", "psychometric", "scale validation", "factor structure", "reliability", "construct validity", "test-retest"]
+    },
+    {
+      "id": "observational_cross_sectional",
+      "name": "Observational / Cross-Sectional Survey",
+      "category": "Research Design",
+      "emergence_era": "1950s–1960s",
+      "description": "Single-timepoint observational, epidemiological, or archival dataset analyses examining associations across populations.",
+      "common_tools": "Qualtrics, Prolific, UK Biobank, ABCD Study",
+      "keywords": ["cross-sectional", "observational study", "survey", "archival data", "population-based", "naturalistic"]
+    },
+    {
+      "id": "neuroimaging_psychophysiology",
+      "name": "Neuroimaging / Psychophysiology & Computational Modeling",
+      "category": "Research Design",
+      "emergence_era": "1990s–2000s",
+      "description": "Brain and physiological recording (fMRI, EEG/ERP, fNIRS, eye-tracking) frequently paired with cognitive computational models.",
+      "common_tools": "fMRIPrep, MNE-Python, SPM, FSL, HDDM, Stan",
+      "keywords": ["fmri", "eeg", "erp", "meg", "fnirs", "neuroimaging", "eye-tracking", "psychophysiology", "drift-diffusion", "reinforcement learning model"]
+    },
+    {
+      "id": "qualitative_mixed_methods",
+      "name": "Qualitative / Mixed-Methods",
+      "category": "Research Design",
+      "emergence_era": "1980s–1990s",
+      "description": "In-depth qualitative inquiry (reflexive thematic analysis, grounded theory, IPA) or integrated qualitative-quantitative designs.",
+      "common_tools": "NVivo, ATLAS.ti, MAXQDA, Dedoose",
+      "keywords": ["qualitative", "mixed-methods", "mixed methods", "thematic analysis", "grounded theory", "phenomenological", "semi-structured interview", "focus group"]
+    },
+    {
+      "id": "tutorial_framework",
+      "name": "Methodological Tutorial / Statistical Framework",
+      "category": "Research Design",
+      "emergence_era": "1990s–2000s",
+      "description": "Didactic guides, new statistical estimators, software packages, or theoretical frameworks for improving psychological research practice.",
+      "common_tools": "R packages, Python packages, Shiny apps, JASP",
+      "keywords": ["tutorial", "primer", "r package", "software package", "framework", "guidelines", "best practices", "novel method"]
+    }
+  ],
+  "statistical_methods": [
+    {
+      "id": "bayesian_modeling",
+      "name": "Bayesian Inference & Hierarchical Modeling",
+      "category": "Statistical Method",
+      "emergence_era": "2000s–2010s",
+      "description": "Posterior parameter estimation, Bayes factors, hierarchical Bayesian cognitive models, and prior sensitivity analyses.",
+      "common_tools": "Stan, brms, JASP, BayesFactor, PyMC, JAGS",
+      "keywords": ["bayesian", "bayes factor", "posterior", "mcmc", "stan", "brms", "hierarchical bayesian", "credible interval"]
+    },
+    {
+      "id": "sem_latent_variable",
+      "name": "Structural Equation Modeling (SEM) & Latent Variables",
+      "category": "Statistical Method",
+      "emergence_era": "1970s–1980s",
+      "description": "Confirmatory factor analysis, path models, RI-CLPM, latent growth curve, mixture/latent profile, and dynamic SEM (DSEM).",
+      "common_tools": "lavaan, Mplus, OpenMx, blavaan",
+      "keywords": ["structural equation", "confirmatory factor", "cfa", "latent growth", "ri-clpm", "latent class", "latent profile", "dsem", "factor analysis", "mediation"]
+    },
+    {
+      "id": "multilevel_mixed_effects",
+      "name": "Multilevel / Linear & Generalized Mixed-Effects Models",
+      "category": "Statistical Method",
+      "emergence_era": "1990s–2000s",
+      "description": "Hierarchical linear and generalized linear mixed models accounting for nested observations, repeated trials, or crossed random effects.",
+      "common_tools": "lme4, glmmTMB, nlme, brms, statsmodels",
+      "keywords": ["mixed-effects", "mixed effects", "multilevel model", "hierarchical linear", "lme4", "glmm", "random effects", "linear mixed"]
+    },
+    {
+      "id": "network_psychometrics",
+      "name": "Network Psychometrics & Dynamic Systems",
+      "category": "Statistical Method",
+      "emergence_era": "2010s",
+      "description": "Gaussian graphical models, Ising models, temporal/contemporaneous symptom networks (mlVAR), and dynamic systems modeling.",
+      "common_tools": "qgraph, bootnet, psychonetrics, mlVAR, EGAnet",
+      "keywords": ["network analysis", "network psychometrics", "gaussian graphical", "ising model", "mlvar", "exploratory graph analysis", "symptom network", "dynamical system"]
+    },
+    {
+      "id": "machine_learning_nlp",
+      "name": "Machine Learning, Deep Learning & NLP / LLMs",
+      "category": "Statistical Method",
+      "emergence_era": "2010s–2020s",
+      "description": "Supervised/unsupervised predictive modeling, cross-validation, explainable AI (SHAP), embeddings, and LLM-assisted text/behavioral analysis.",
+      "common_tools": "scikit-learn, tidymodels, PyTorch, Hugging Face, SHAP",
+      "keywords": ["machine learning", "deep learning", "random forest", "neural network", "natural language processing", "large language model", "llm", "transformer", "cross-validation", "predictive modeling", "embedding"]
+    },
+    {
+      "id": "causal_inference",
+      "name": "Causal Inference (DAGs, Propensity Scores, IV, DiD)",
+      "category": "Statistical Method",
+      "emergence_era": "2010s–2020s",
+      "description": "Explicit causal identification in observational/quasi-experimental data via DAGs, targeted learning, IPTW, Mendelian randomization, and DiD.",
+      "common_tools": "dagitty, MatchIt, DoubleML, EconML, causalforest",
+      "keywords": ["causal inference", "directed acyclic graph", "propensity score", "difference-in-differences", "instrumental variable", "mendelian randomization", "target trial", "counterfactual", "g-computation"]
+    },
+    {
+      "id": "irt_psychometrics",
+      "name": "Item Response Theory (IRT) & Computerized Adaptive Testing",
+      "category": "Statistical Method",
+      "emergence_era": "1980s–1990s",
+      "description": "Latent trait measurement models (Rasch, 2PL/3PL, graded response, multidimensional IRT) and adaptive testing algorithms.",
+      "common_tools": "mirt, ltm, catR, flexMIRT",
+      "keywords": ["item response theory", "irt", "rasch", "computerized adaptive", "differential item functioning", "graded response model"]
+    },
+    {
+      "id": "computational_cognitive_modeling",
+      "name": "Computational & Cognitive Process Modeling",
+      "category": "Statistical Method",
+      "emergence_era": "2000s–2010s",
+      "description": "Mechanistic generative models of cognition and decision-making (drift-diffusion, reinforcement learning, active inference, Bayesian cognition).",
+      "common_tools": "Stan, HDDM, PyMC, MATLAB, Julia",
+      "keywords": ["drift-diffusion", "drift diffusion", "reinforcement learning", "computational modeling", "cognitive model", "active inference", "evidence accumulation", "signal detection"]
+    },
+    {
+      "id": "meta_analytic_stats",
+      "name": "Advanced Meta-Analytic & Publication Bias Methods",
+      "category": "Statistical Method",
+      "emergence_era": "2000s–2010s",
+      "description": "Three-level meta-analysis, robust variance estimation (RVE), selection models, PET-PEESE, p-curve/z-curve, and Bayesian meta-analysis (RoBMA).",
+      "common_tools": "metafor, clubSandwich, RoBMA, weightr",
+      "keywords": ["robust variance estimation", "selection model", "publication bias", "pet-peese", "p-curve", "z-curve", "robma", "meta-regression", "network meta-analysis"]
+    },
+    {
+      "id": "multiverse_specification_curve",
+      "name": "Multiverse Analysis & Specification Curve",
+      "category": "Statistical Method",
+      "emergence_era": "2010s–2020s",
+      "description": "Systematic evaluation of analytical robustness across all defensible data-processing and modeling specifications.",
+      "common_tools": "specr, multiverse (R), Boba",
+      "keywords": ["multiverse analysis", "specification curve", "vibration of effects", "analytic flexibility", "many analysts"]
+    },
+    {
+      "id": "classical_nhst_anova",
+      "name": "Classical NHST / GLM / ANOVA & Equivalence Testing",
+      "category": "Statistical Method",
+      "emergence_era": "1950s–1960s",
+      "description": "General linear models, ANOVA/ANCOVA, regression, robust statistics, bootstrapping, and TOST equivalence testing.",
+      "common_tools": "R stats, TOSTER, SPSS, jamovi, JASP",
+      "keywords": ["anova", "ancova", "regression", "equivalence testing", "tost", "bootstrap", "permutation test", "nonparametric", "generalized linear model"]
+    },
+    {
+      "id": "qualitative_synthesis",
+      "name": "Qualitative & Thematic Analysis",
+      "category": "Statistical Method",
+      "emergence_era": "1980s–1990s",
+      "description": "Reflexive thematic analysis, content analysis, discourse analysis, IPA, and qualitative comparative analysis (QCA).",
+      "common_tools": "NVivo, MAXQDA, RQDA",
+      "keywords": ["thematic analysis", "content analysis", "discourse analysis", "grounded theory", "interpretative phenomenological", "qca"]
+    }
+  ]
+}

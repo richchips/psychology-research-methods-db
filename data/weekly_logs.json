@@ -1,0 +1,12 @@
+[
+  {
+    "run_date": "2026-12-30",
+    "iso_week": "2026-W53",
+    "window_checked": "2026-12-01 to 2026-12-30 (Initial Seed) + 2006-2026 Longitudinal Baseline",
+    "sources_queried": "PubMed (NCBI E-utilities) & Europe PMC (Open Access)",
+    "papers_scanned": 70,
+    "papers_added": 36,
+    "novel_methods_flagged": 27,
+    "highlights": "Initial seed established across 10 flagship psychology & methodology journals plus 2006-2026 empirical PubMed adoption trends. Standout new techniques: DSEMpwr ML surrogate power analysis, Fusion Cascade regression selection, Confounds Protocols (Banki & Simonsohn), RE-EM multilevel ML trees for daily diaries, BERTopic open-ended survey tutorial, ESMira open-source ESM cookbook, Praasper VAD+Whisper speech annotation, Joint IRT+diffusion RT modeling, and longitudinal VAR symptom network vs. common factor distinguishability."
+  }
+]
